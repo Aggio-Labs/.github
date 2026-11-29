@@ -12,4 +12,10 @@ Aggio Labs n'est pas une entreprise commerciale enregistrée. C'est simplement u
 
 ## Dons
 
-Une option de dons pourrait être ajoutée plus tard pour aider à couvrir les frais liés aux projets. Un grand merci d'avance à toutes les personnes qui choisiront de soutenir Aggio Labs : votre aide est précieuse.
+Si les outils d'Aggio Labs vous sont utiles, vous pouvez aider à couvrir les frais liés aux projets en faisant un don :
+
+<p>
+  <a href="https://buymeacoffee.com/aggiolabs"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-aggiolabs-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Faire un don sur Buy Me a Coffee"></a>
+</p>
+
+Un grand merci à toutes les personnes qui choisissent de soutenir Aggio Labs : votre aide est précieuse.
