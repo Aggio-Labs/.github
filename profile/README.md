@@ -1,21 +1,28 @@
 <p align="center">
-  <img src="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/SVG/aggio-labs_banniere-open-source_fr.svg" alt="Aggio Labs — Des outils pour un monde en mouvement. Open source : ensemble, on repousse les frontières." width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_en_blanc.svg">
+    <img src="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_en_bleu.svg" alt="Aggio Labs — Tools for a world in motion. Open source: together, we push the boundaries." width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <b>Aggio Labs</b> · Des outils pour un monde en mouvement
+  <b>English</b> · <a href="https://github.com/Aggio-Labs/.github/blob/main/profile/README.fr.md">Français</a>
 </p>
 
-## À propos
+<p align="center">
+  <b>Aggio Labs</b> · Tools for a world in motion
+</p>
 
-Aggio Labs n'est pas une entreprise commerciale enregistrée. C'est simplement un espace GitHub géré par un programmeur amateur indépendant, [samagior](https://github.com/samagior).
+## About
 
-## Dons
+Aggio Labs is not a registered commercial business. It is simply a GitHub space run by an independent hobbyist programmer, [samagior](https://github.com/samagior).
 
-Si les outils d'Aggio Labs vous sont utiles, vous pouvez aider à couvrir les frais liés aux projets en faisant un don :
+## Donations
+
+If Aggio Labs tools are useful to you, you can help cover project costs by making a donation:
 
 <p>
-  <a href="https://buymeacoffee.com/aggiolabs"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-aggiolabs-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Faire un don sur Buy Me a Coffee"></a>
+  <a href="https://buymeacoffee.com/aggiolabs"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-aggiolabs-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Donate on Buy Me a Coffee"></a>
 </p>
 
-Un grand merci à toutes les personnes qui choisissent de soutenir Aggio Labs : votre aide est précieuse.
+A big thank you to everyone who chooses to support Aggio Labs: your help means a lot.
