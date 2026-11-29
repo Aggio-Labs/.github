@@ -1,0 +1,24 @@
+Aggio Labs — fichiers du logo
+
+PNG/
+  Images matricielles en double résolution (ex. 1760 x 880 px pour les versions du logo,
+  3000 x 1000 px pour les bannières). Pour le Web, les présentations et les réseaux sociaux.
+
+SVG/
+  Fichiers vectoriels, texte converti en tracés. S'affichent partout à l'identique,
+  sans police à installer. Formes modifiables dans Illustrator, Inkscape, Figma, Affinity, etc.
+
+SVG-texte-modifiable/
+  Mêmes fichiers vectoriels, mais le texte reste du vrai texte que l'on peut retaper.
+  Installer d'abord la police du dossier Police-Space-Grotesk, sinon une autre police s'affichera.
+
+Police-Space-Grotesk/
+  Police Space Grotesk (Regular et SemiBold), sous licence libre SIL Open Font License (OFL.txt).
+
+Couleurs
+  Bleu : #0B3FA8
+  Blanc : #FFFFFF
+
+Note : le ruban du symbole est « découpé » par la couleur du fond au croisement.
+Pour poser le logo sur un autre fond, changer aussi la couleur du trait large au centre
+du symbole pour celle du nouveau fond.
