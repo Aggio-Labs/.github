@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500">
+<title>Labs · bannière centrée open source · anglais — Aggio Labs</title>
+<style>text{font-family:'Space Grotesk',sans-serif}</style>
+<rect x="0" y="0" width="1500" height="500" fill="#0B3FA8"/>
+<svg x="554.547" y="94.406" width="150" height="150" viewBox="0 0 64 64" overflow="visible"><title>Aggio Labs symbol</title><path d="M12 21 C12 7 26 7 32 21 C38 35 52 35 52 21 C52 7 38 7 32 21 C26 35 12 35 12 21 Z" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M26.34 13.13 C28.5 14.88 30.5 17.5 32 21 C33.5 24.5 35.5 27.13 37.66 28.88" fill="none" stroke="#0B3FA8" stroke-width="16"/><path d="M19.75 10.5 C24 10.5 29 14 32 21 C35 28 40 31.5 44.25 31.5" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M52 21 L52 43 C52 53 45 57 35 55" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></svg>
+<text x="736.547" y="188.406" font-size="56" font-weight="400" letter-spacing="17.92" fill="#FFFFFF" xml:space="preserve">LABS</text>
+<text x="496.609" y="320.406" font-size="40" font-weight="400" letter-spacing="-0.4" fill="#FFFFFF" xml:space="preserve">Tools for a world in motion.</text>
+<text x="684.594" y="364.406" font-size="14" font-weight="600" letter-spacing="3.92" fill="#C9D4EE" xml:space="preserve">OPEN SOURCE</text>
+<text x="549.734" y="398.406" font-size="24" font-weight="400" fill="#C9D4EE" xml:space="preserve">Together, we push the boundaries.</text>
+</svg>

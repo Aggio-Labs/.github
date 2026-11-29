@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="783.333" height="296" viewBox="358.333 108 783.333 296">
+<title>Aggio Labs</title>
+<style>text{font-family:'Space Grotesk',sans-serif}</style>
+<svg x="554.547" y="94.406" width="150" height="150" viewBox="0 0 64 64" overflow="visible"><defs><mask id="ruban" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80"><rect x="-8" y="-8" width="80" height="80" fill="#FFFFFF"/><path d="M26.34 13.13 C28.5 14.88 30.5 17.5 32 21 C33.5 24.5 35.5 27.13 37.66 28.88" fill="none" stroke="#000000" stroke-width="16"/></mask></defs><path d="M12 21 C12 7 26 7 32 21 C38 35 52 35 52 21 C52 7 38 7 32 21 C26 35 12 35 12 21 Z" fill="none" stroke="#0B3FA8" stroke-width="8" stroke-linejoin="round" mask="url(#ruban)"/><path d="M19.75 10.5 C24 10.5 29 14 32 21 C35 28 40 31.5 44.25 31.5" fill="none" stroke="#0B3FA8" stroke-width="8" stroke-linecap="round"/><path d="M52 21 L52 43 C52 53 45 57 35 55" fill="none" stroke="#0B3FA8" stroke-width="8" stroke-linecap="round"/></svg>
+<text x="736.547" y="188.406" font-size="56" font-weight="400" letter-spacing="17.92" fill="#0B3FA8" xml:space="preserve">LABS</text>
+<text x="357.516" y="320.406" font-size="40" font-weight="400" letter-spacing="-0.4" fill="#0B3FA8" xml:space="preserve">Des outils pour un monde en mouvement.</text>
+<text x="684.609" y="364.406" font-size="14" font-weight="600" letter-spacing="3.92" fill="#0B3FA8" xml:space="preserve">OPEN SOURCE</text>
+<text x="534.156" y="398.406" font-size="24" font-weight="400" fill="#0B3FA8" xml:space="preserve">Ensemble, on repousse les frontières.</text>
+</svg>
