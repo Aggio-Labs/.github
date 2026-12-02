@@ -9,10 +9,6 @@
   <a href="https://github.com/Aggio-Labs">English</a> · <b>Français</b>
 </p>
 
-<p align="center">
-  <b>Aggio Labs</b> · Des outils pour un monde en mouvement
-</p>
-
 ## À propos
 
 Aggio Labs n'est pas une entreprise commerciale enregistrée. C'est simplement un espace GitHub géré par un programmeur amateur indépendant, [samagior](https://github.com/samagior).
