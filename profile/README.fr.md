@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_fr_blanc.svg">
-    <img src="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_fr_bleu.svg" alt="Aggio Labs — Des outils pour un monde en mouvement. Open source : ensemble, on repousse les frontières." width="100%">
+    <img src="https://github.com/Aggio-Labs/.github/raw/main/assets/brand/bannieres/complet/transparent/svg/aggio-labs_banniere-open-source_fr_bleu.svg" alt="Aggio Labs — Des outils pour un monde en mouvement. Open source : ensemble, on repousse les frontières." width="100%" align="left">
   </picture>
 </p>
 
-<p align="center">
+<p align="left">
   <a href="https://github.com/Aggio-Labs">English</a> · <b>Français</b>
 </p>
 
