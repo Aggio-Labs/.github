@@ -9,10 +9,6 @@
   <b>English</b> · <a href="https://github.com/Aggio-Labs/.github/blob/main/profile/README.fr.md">Français</a>
 </p>
 
-<p align="center">
-  <b>Aggio Labs</b> · Tools for a world in motion
-</p>
-
 ## About
 
 Aggio Labs is not a registered commercial business. It is simply a GitHub space run by an independent hobbyist programmer, [samagior](https://github.com/samagior).
