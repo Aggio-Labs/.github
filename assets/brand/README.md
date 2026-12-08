@@ -48,3 +48,18 @@ Slogans : « Des outils pour un monde en mouvement. » / « Tools for a world in
 - Dans les versions **avec fond**, le croisement du ruban est découpé par la couleur du fond. Pour un autre fond, utiliser les versions **transparentes**, où le croisement est un vrai vide.
 - Les versions blanches transparentes paraissent vides sur un fond blanc ; elles sont faites pour un fond foncé.
 - Police : Space Grotesk, SIL Open Font License 1.1 (`police/OFL.txt`).
+
+## Produits
+
+Les logos et bannières des produits d'Aggio Labs, dans `produits/<produit>/svg` : transparents, texte converti en tracés, une version pour fond clair (`_clair`) et une pour fond sombre (`_sombre`).
+
+- **AggioCad** (`produits/aggiocad`) : le logo officiel (un A ouvert, plié en facettes, le symbole découpé dedans) et la bannière en anglais (« Plugin .NET AutoCAD ») et en français (« Extension .NET AutoCAD »), en rouge.
+
+Ces fichiers sont dessinés par `produits/build.py` (`pip install fonttools uharfbuzz`, puis `python assets/brand/produits/build.py`), jamais à la main : on change le script et on le relance. Un nouveau produit (l'Assistant, le plug-in Revit) est une entrée de plus dans `PRODUCTS` : son mot, sa marque, ses couleurs et ses textes.
+
+| Couleur AggioCad | Fond clair | Fond sombre |
+|---|---|---|
+| Face | `#C4161C` | `#E8383F` |
+| Face ombrée | `#8C0E13` | `#B0161D` |
+| Face éclairée | `#E0373D` | `#FF6A6F` |
+| Texte | `#C4161C` | `#F2545B` |

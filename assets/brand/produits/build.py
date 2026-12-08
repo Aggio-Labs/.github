@@ -3,8 +3,8 @@
 #   pip install fonttools uharfbuzz
 #   python assets/brand/produits/build.py
 #
-# Writes, for each product of PRODUCTS, its banner in each language, for a light and a dark
-# background, in assets/brand/produits/<product>/svg (transparent, the text as paths: no font
+# Writes, for each product of PRODUCTS, its logo and its banner in each language, for a light and
+# a dark background, in assets/brand/produits/<product>/svg (transparent, the text as paths: no font
 # needed). Never edit those files by hand: change this script and run it again.
 #
 # A product banner: the mark of the product (the Aggio Labs symbol set in a shape of its own),
@@ -162,16 +162,25 @@ def banner(product, theme, lang, scale=0.72, size=105):
             '<title>%s — Aggio Labs</title>\n%s\n</svg>\n') % (x1 - x0, x0, x1 - x0, product['name'], body)
 
 
+def logo(product, theme):
+    """The mark alone, the official logo of the product, cropped to what it draws."""
+    mark, _ = product['mark'](product['themes'][theme])
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="224" height="236" viewBox="-12 -6 224 236">\n'
+            '<title>%s</title>\n%s\n</svg>\n') % (product['name'], mark)
+
+
 def main():
     for key, product in PRODUCTS.items():
         folder = os.path.join(HERE, key, 'svg')
         os.makedirs(folder, exist_ok=True)
+        files = {'%s_logo_%s.svg' % (key, theme): logo(product, theme) for theme in product['themes']}
         for lang in product['lines']:
             for theme in product['themes']:
-                name = '%s_banniere_%s_%s.svg' % (key, lang, theme)
-                with open(os.path.join(folder, name), 'w', encoding='utf-8', newline='\n') as f:
-                    f.write(banner(product, theme, lang))
-                print(os.path.join(key, 'svg', name))
+                files['%s_banniere_%s_%s.svg' % (key, lang, theme)] = banner(product, theme, lang)
+        for name, svg in files.items():
+            with open(os.path.join(folder, name), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(svg)
+            print(os.path.join(key, 'svg', name))
 
 
 if __name__ == '__main__':
