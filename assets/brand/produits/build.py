@@ -9,7 +9,7 @@
 #
 # A product banner: the mark of the product (the Aggio Labs symbol set in a shape of its own),
 # its word right after it (the "cad" of AggioCad), a thin rule, then one short line that says
-# what it is ("Plug-in for AutoCAD") over "by Aggio Labs". One colour for the whole banner.
+# what it is ("Plugin .NET AutoCAD") over "by Aggio Labs". One colour for the whole banner.
 #
 # The mark of AggioCad: an A open at its base, its two legs each folded in two faces, the
 # symbol cut out of it (the background shows through), its loop centred on the A; what leaves
@@ -131,8 +131,8 @@ PRODUCTS = {
             'sombre': {'face': '#E8383F', 'dark': '#B0161D', 'light': '#FF6A6F', 'text': '#F2545B'},
         },
         'lines': {
-            'en': ('Plug-in for AutoCAD', 'by Aggio Labs'),
-            'fr': ('Plug-in pour AutoCAD', 'par Aggio Labs'),
+            'en': ('Plugin .NET AutoCAD', 'by Aggio Labs'),
+            'fr': ('Extension .NET AutoCAD', 'par Aggio Labs'),
         },
     },
 }
