@@ -53,7 +53,7 @@ Slogans : « Des outils pour un monde en mouvement. » / « Tools for a world in
 
 Les logos et bannières des produits d'Aggio Labs, dans `produits/<produit>/svg` : transparents, texte converti en tracés, une version pour fond clair (`_clair`) et une pour fond sombre (`_sombre`).
 
-- **AggioCad** (`produits/aggiocad`) : le logo officiel (un A ouvert, plié en facettes, le symbole découpé dedans) et la bannière en anglais (« Plugin .NET AutoCAD ») et en français (« Extension .NET AutoCAD »), en rouge.
+- **AggioCad** (`produits/aggiocad`) : le logo officiel (le « ag » du symbole en ruban de papier rouge plié en facettes) et la bannière en anglais (« Plugin .NET AutoCAD ») et en français (« Extension .NET AutoCAD »), en rouge.
 
 Ces fichiers sont dessinés par `produits/build.py` (`pip install fonttools uharfbuzz`, puis `python assets/brand/produits/build.py`), jamais à la main : on change le script et on le relance. Un nouveau produit (l'Assistant, le plug-in Revit) est une entrée de plus dans `PRODUCTS` : son mot, sa marque, ses couleurs et ses textes.
 
