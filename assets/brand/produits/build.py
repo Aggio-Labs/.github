@@ -7,13 +7,11 @@
 # a dark background, in assets/brand/produits/<product>/svg (transparent, the text as paths: no font
 # needed). Never edit those files by hand: change this script and run it again.
 #
-# A product banner: the mark of the product (the Aggio Labs symbol set in a shape of its own),
+# A product banner: the mark of the product (the Aggio Labs symbol made its own),
 # its word right after it (the "cad" of AggioCad), a thin rule, then one short line that says
 # what it is ("Plugin .NET AutoCAD") over "by Aggio Labs". One colour for the whole banner.
 #
-# The mark of AggioCad: an A open at its base, its two legs each folded in two faces, the
-# symbol cut out of it (the background shows through), its loop centred on the A; what leaves
-# the A is drawn as a thin line along the symbol.
+# The mark of AggioCad: the "ag" of the symbol as a strip of red paper, folded in facets.
 
 import os
 import uharfbuzz as hb
@@ -65,59 +63,92 @@ def text(t, x, y, size, weight, spacing, fill):
     return '<path aria-label="%s" fill="%s" d="%s"/>' % (t, fill, pen.getCommands())
 
 
-# --- The Aggio Labs symbol (as in the brand kit, a 64 x 64 box) --------------------------------
-SYMBOL = ['M12 21 C12 7 26 7 32 21 C38 35 52 35 52 21 C52 7 38 7 32 21 C26 35 12 35 12 21 Z',
-          'M19.75 10.5 C24 10.5 29 14 32 21 C35 28 40 31.5 44.25 31.5',
-          'M52 21 L52 43 C52 53 45 57 35 55']
-CROSSING = 'M26.34 13.13 C28.5 14.88 30.5 17.5 32 21 C33.5 24.5 35.5 27.13 37.66 28.88'
-STROKE = 8              # its stroke
-LOOP = (32, 21, 18)     # centre of its loop and half its height: x-height and baseline of "ag"
+# --- The mark of AggioCad: the "ag" of the symbol as a strip of folded paper, 200 x 200 -------
+# The loop and the tail of the Aggio Labs symbol drawn as one strip: straight runs, the loops
+# as hexagons, the strip a little wider or narrower at each fold, the tail ending in a point.
+# Each run is folded on its diagonal in two faces (like the legs of the former A mark): the
+# face colour and, by turns, the dark and the light one. Where the strip passes under itself,
+# it is cut a little around the run that passes over. Drawn in a 64 box, scaled to 200.
+FOLDS = [(37, 60), (51, 57), (58, 49), (58, 21), (51, 8), (43, 8), (21, 34), (13, 34), (6, 21),
+         (13, 8), (21, 8), (43, 34), (51, 34), (58, 21)]
+WIDTHS = [1, 8, 6, 10, 6, 9, 9, 6, 10, 6, 9, 9, 6, 8]  # width of the strip at each fold
+LOOP = (8, 34)          # top and bottom of the loop (its middle is the middle of "cad")
+GAP = 5                 # cut around the run that passes over
+K = 200 / 64.0
 
 
-def symbol(color, w, box, crossing):
-    """The symbol in box (x, y, size), its loop cut where the ribbon crosses (mask crossing)."""
-    paths = ('<path d="%s" fill="none" stroke="%s" stroke-width="%g" stroke-linejoin="round" mask="url(#%s)"/>'
-             % (SYMBOL[0], color, w, crossing))
-    paths += ''.join('<path d="%s" fill="none" stroke="%s" stroke-width="%g" stroke-linecap="round"/>'
-                     % (p, color, w) for p in SYMBOL[1:])
-    return '<svg x="%g" y="%g" width="%g" height="%g" viewBox="0 0 64 64" overflow="visible">%s</svg>' % (box + box[2:] + (paths,))
+def _sub(a, b): return (a[0] - b[0], a[1] - b[1])
+def _add(a, b): return (a[0] + b[0], a[1] + b[1])
+def _mul(a, k): return (a[0] * k, a[1] * k)
+
+
+def _unit(a):
+    n = (a[0] ** 2 + a[1] ** 2) ** 0.5
+    return (a[0] / n, a[1] / n)
+
+
+def _meet(p1, p2, q1, q2):
+    """Where the line p1 p2 meets the line q1 q2."""
+    d, e = _sub(p2, p1), _sub(q2, q1)
+    den = d[0] * e[1] - d[1] * e[0]
+    if abs(den) < 1e-9:
+        return p2
+    t = ((q1[0] - p1[0]) * e[1] - (q1[1] - p1[1]) * e[0]) / den
+    return (p1[0] + d[0] * t, p1[1] + d[1] * t)
 
 
 def poly(*pts):
-    return 'M' + ' L'.join('%g %g' % p for p in pts) + ' Z'
+    return 'M' + ' L'.join('%.2f %.2f' % p for p in pts) + ' Z'
 
 
-# --- The mark of AggioCad: an open A, 200 x 200 -----------------------------------------------
-H, HW, LEG = 200, 95, 40                    # height, half width at the base, width of a leg there
-_IX = HW - LEG                              # inner half width at the base
-_IY = H - _IX * H / HW                      # where the inner edges meet
-LEFT = [(100, 0), (100 - HW, H), (100 - _IX, H), (100, _IY)]
-RIGHT = [(100, 0), (100 + HW, H), (100 + _IX, H), (100, _IY)]
+def strip(pts, ws):
+    """The runs of a strip along pts, ws[i] wide at fold i, its edges meeting at each fold:
+    for each run, its four corners (left start, left end, right end, right start) and direction."""
+    edges = []
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        d = _unit(_sub(b, a))
+        n = (-d[1], d[0])
+        edges.append({s: (_add(a, _mul(n, s * ws[i] / 2)), _add(b, _mul(n, s * ws[i + 1] / 2)))
+                      for s in (1, -1)})
+    runs = []
+    for i, e in enumerate(edges):
+        side = {}
+        for s in (1, -1):
+            p, q = e[s]
+            if i > 0:
+                p = _meet(edges[i - 1][s][0], edges[i - 1][s][1], *e[s])
+            if i < len(edges) - 1:
+                q = _meet(e[s][0], e[s][1], *edges[i + 1][s])
+            side[s] = (p, q)
+        runs.append(((side[1][0], side[1][1], side[-1][1], side[-1][0]), _unit(_sub(pts[i + 1], pts[i]))))
+    return runs
 
 
-def mark_a(pal, s=180, line=1.4, gap=4, r=10):
-    """The open A, each leg folded in two faces, the symbol (size s, its loop centred on the A)
-    cut out of it; what leaves the A is a line of width line, kept gap away from the A."""
-    k = s / 64.0
-    box = (100 - LOOP[0] * k, 125 - LOOP[1] * k, s)
-    legs = poly(*LEFT) + ' ' + poly(*RIGHT)
-    big = 'x="-100" y="-100" width="400" height="400"'
-    defs = ('<defs><mask id="crossing" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">'
-            '<rect x="-8" y="-8" width="80" height="80" fill="#fff"/>'
-            '<path d="%s" fill="none" stroke="#000" stroke-width="16"/></mask>' % CROSSING)
-    defs += ('<mask id="cut" maskUnits="userSpaceOnUse" %s><rect %s fill="#fff"/>%s</mask>'
-             % (big, big, symbol('#000', STROKE, box, 'crossing')))
-    defs += ('<mask id="outside" maskUnits="userSpaceOnUse" %s><rect %s fill="#fff"/>'
-             '<path d="%s" fill="#000" stroke="#000" stroke-width="%g" stroke-linejoin="round"/></mask></defs>'
-             % (big, big, legs, r + 2 * gap))
-    L, R = LEFT, RIGHT
-    faces = [(poly(L[0], L[1], L[2]), pal['face']), (poly(L[0], L[2], L[3]), pal['dark']),
-             (poly(R[0], R[1], R[2]), pal['face']), (poly(R[0], R[2], R[3]), pal['light'])]
-    body = '<g mask="url(#cut)">' + ''.join(
-        '<path d="%s" fill="%s" stroke="%s" stroke-width="%g" stroke-linejoin="round"/>' % (d, c, c, r)
-        for d, c in faces) + '</g>'
-    body += '<g mask="url(#outside)">%s</g>' % symbol(pal['face'], line, box, 'crossing')
-    return defs + body, (125 - LOOP[2] * k, 125 + LOOP[2] * k)
+def mark_origami(pal):
+    """The folded ag: (its drawing, the top and bottom of its loop, the box of what it draws),
+    in a 200 box."""
+    runs = strip(FOLDS, WIDTHS)
+    faces = []
+    for i, ((l0, l1, r1, r0), d) in enumerate(runs):
+        halves = ((l0, l1, r0), (l1, r1, r0)) if i % 2 else ((l0, l1, r1), (l0, r1, r0))
+        colors = (pal['face'], pal['dark'] if i % 2 == 0 else pal['light'])
+        faces.append(''.join('<path d="%s" fill="%s" stroke="%s" stroke-width="0.25" stroke-linejoin="round"/>'
+                             % (poly(*h), c, c) for h, c in zip(halves, colors)))
+    over = next(i for i, (q, d) in enumerate(runs) if d[0] > 0.3 and d[1] > 0.3)
+    under = [i for i, (q, d) in enumerate(runs) if d[0] < -0.3 and d[1] > 0.3]
+    defs = ('<defs><mask id="fold" maskUnits="userSpaceOnUse" x="-30" y="-30" width="130" height="130">'
+            '<rect x="-30" y="-30" width="130" height="130" fill="#fff"/>'
+            '<path d="%s" fill="#000" stroke="#000" stroke-width="%g" stroke-linejoin="round"/></mask></defs>'
+            % (poly(*runs[over][0]), GAP))
+    body = ['<g mask="url(#fold)">%s</g>' % f if i in under else f for i, f in enumerate(faces)]
+    top = body.pop(over)
+    body = body[2:] + body[:2] + [top]   # the tail over the end of the loop, the run over on top
+    xs = [p[0] for q, d in runs for p in q]
+    ys = [p[1] for q, d in runs for p in q]
+    box = tuple(round(v * K) for v in (min(xs) - 0.5, min(ys) - 0.5, max(xs) - min(xs) + 1, max(ys) - min(ys) + 1))
+    return (defs + '<g transform="scale(%g)">%s</g>' % (K, ''.join(body)),
+            (LOOP[0] * K, LOOP[1] * K), box)
 
 
 # --- The products ------------------------------------------------------------------------------
@@ -125,7 +156,7 @@ PRODUCTS = {
     'aggiocad': {
         'name': 'AggioCad',
         'word': 'cad',
-        'mark': mark_a,
+        'mark': mark_origami,
         'themes': {     # clair: on a light background, sombre: on a dark one
             'clair': {'face': '#C4161C', 'dark': '#8C0E13', 'light': '#E0373D', 'text': '#C4161C'},
             'sombre': {'face': '#E8383F', 'dark': '#B0161D', 'light': '#FF6A6F', 'text': '#F2545B'},
@@ -145,28 +176,28 @@ def banner(product, theme, lang, scale=0.72, size=105):
     pal = product['themes'][theme]
     ink = pal['text']
     line, small = product['lines'][lang]
-    x, y = 130, 300 - 200 * scale
-    mark, (top, bottom) = product['mark'](pal)
+    mark, (top, bottom), box = product['mark'](pal)
+    x, y = 130 - box[0] * scale, 246 - (top + bottom) / 2 * scale   # the middle of the loop at 246
     body = '<g transform="translate(%g %g) scale(%g)">%s</g>' % (x, y, scale, mark)
     xheight = size * _font(400)[1]['OS/2'].sxHeight / _font(400)[1]['head'].unitsPerEm
     base = y + (top + bottom) / 2 * scale + xheight / 2
-    wx = x + 200 * scale + 16
+    wx = x + (box[0] + box[2]) * scale + 16
     spacing = -size * 0.03
     body += text(product['word'], wx, base, size, 400, spacing, ink)
     rule = wx + width(product['word'], size, 400, spacing) + 80
     body += '<rect x="%g" y="150" width="2" height="200" fill="%s" opacity="0.35"/>' % (rule, ink)
     tx = rule + 80
     body += text(line, tx, 242.406, 40, 400, -0.4, ink) + text(small, tx, 287.406, 18, 400, 0.72, ink)
-    x0, x1 = x - 2, tx + max(width(line, 40, 400, -0.4), width(small, 18, 400, 0.72)) + 2
+    x0, x1 = 128, tx + max(width(line, 40, 400, -0.4), width(small, 18, 400, 0.72)) + 2
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="%g" height="210" viewBox="%g 147 %g 210">\n'
             '<title>%s — Aggio Labs</title>\n%s\n</svg>\n') % (x1 - x0, x0, x1 - x0, product['name'], body)
 
 
 def logo(product, theme):
     """The mark alone, the official logo of the product, cropped to what it draws."""
-    mark, _ = product['mark'](product['themes'][theme])
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="224" height="236" viewBox="-12 -6 224 236">\n'
-            '<title>%s</title>\n%s\n</svg>\n') % (product['name'], mark)
+    mark, _, box = product['mark'](product['themes'][theme])
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%g" height="%g" viewBox="%g %g %g %g">\n'
+            '<title>%s</title>\n%s\n</svg>\n') % ((box[2], box[3]) + box + (product['name'], mark))
 
 
 def main():
