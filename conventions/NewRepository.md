@@ -35,8 +35,6 @@ copies.
 | `.github/workflows/markdown.yml` | The call of the shared check of Markdown |
 | `.github/linters/` | The copies of the settings of its languages: `stylecop.json` ([C#](CSharp.md)), `ruff.toml` ([Python](Python.md)), `.htmlvalidate.json` ([HTML](Html.md)), `.stylelintrc.json` ([CSS](Css.md)), `PSScriptAnalyzerSettings.psd1` ([PowerShell](PowerShell.md)) |
 | `.gitignore` | What a tool makes (builds, caches, settings of a computer) |
-| `.vscode/extensions.json` | The extensions that apply these settings: `EditorConfig.EditorConfig`, `DavidAnson.vscode-markdownlint`, and those of its languages (`charliermarsh.ruff`, `ms-dotnettools.csdevkit`, `autodesk.autolispext`...) |
-| `.vscode/settings.json` | Where those extensions find the settings of `.github/linters` |
 | `CHANGELOG.md` | What is new for the users, once it has releases |
 
 ### AGENTS.md, and No CLAUDE.md

@@ -30,8 +30,7 @@ every text file follows are in [Files](Files.md).
 ## In Each Repository
 
 - `.github/linters/PSScriptAnalyzerSettings.psd1` is an exact copy of the one
-  of `Aggio-Labs/.github`, never edited apart; `.vscode/settings.json` gives it
-  to the PowerShell extension (`"powershell.scriptAnalysis.settingsPath"`).
+  of `Aggio-Labs/.github`, never edited apart.
 - Check before each commit that changes a script: `Invoke-ScriptAnalyzer -Path
   . -Recurse -Settings .github/linters/PSScriptAnalyzerSettings.psd1` (`Install-Module
   PSScriptAnalyzer` once); `Invoke-Formatter` fixes the layout.

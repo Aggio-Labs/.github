@@ -40,8 +40,7 @@ check and publish). It lives here, in `Aggio-Labs/.github`, with its settings
 ## In Each Repository
 
 - `.github/linters/ruff.toml` is an exact copy of the one of
-  `Aggio-Labs/.github`, never edited apart; `.vscode/settings.json` gives it to
-  the Ruff extension of VS Code (`"ruff.configuration"`).
+  `Aggio-Labs/.github`, never edited apart.
 - Check before each commit that changes a Python file: `ruff check --config
   .github/linters/ruff.toml .` and `ruff format --config
   .github/linters/ruff.toml --check .` (`pip install ruff`, or `uvx ruff`);

@@ -24,8 +24,7 @@ The rules every text file follows are in [Files](Files.md).
 ## In Each Repository
 
 - `.github/linters/.stylelintrc.json` is an exact copy of the one of
-  `Aggio-Labs/.github`, never edited apart; `.vscode/settings.json` gives it to
-  the Stylelint extension (`"stylelint.configFile"`).
+  `Aggio-Labs/.github`, never edited apart.
 - Check before each commit that changes a sheet: `npx -p stylelint@latest -p
   stylelint-config-standard@latest stylelint --config
   .github/linters/.stylelintrc.json "**/*.css"`; `--fix` fixes most of
