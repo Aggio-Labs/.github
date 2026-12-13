@@ -16,13 +16,28 @@ pull request).
 | [New Repository](conventions/NewRepository.md) | What a new repository starts with, for people and AI models | |
 | [Files](conventions/Files.md) | Encoding, line ends, indentation, width, header of every text file | `.editorconfig`, `.gitattributes` |
 | [Markdown](conventions/Markdown.md) | Every Markdown file | `.markdownlint.jsonc` |
-| [C#](conventions/CSharp.md) | The plugins in .NET | `.editorconfig` (`[*.cs]`), `stylecop.json` |
-| [Python](conventions/Python.md) | The scripts that build, check and publish | `ruff.toml` |
+| [C#](conventions/CSharp.md) | The plugins in .NET | `.editorconfig` (`[*.cs]`), `.github/linters/stylecop.json` |
+| [Python](conventions/Python.md) | The scripts that build, check and publish | `.github/linters/ruff.toml` |
 | [AutoLISP](conventions/AutoLisp.md) | The programs for AutoCAD | `.vscode/settings.json` of each repository |
-| [HTML](conventions/Html.md) | The pages of the docs | `.htmlvalidate.json` |
-| [CSS](conventions/Css.md) | The style sheets | `.stylelintrc.json` |
-| [PowerShell](conventions/PowerShell.md) | The scripts of a setup or a computer | `PSScriptAnalyzerSettings.psd1` |
+| [HTML](conventions/Html.md) | The pages of the docs | `.github/linters/.htmlvalidate.json` |
+| [CSS](conventions/Css.md) | The style sheets | `.github/linters/.stylelintrc.json` |
+| [PowerShell](conventions/PowerShell.md) | The scripts of a setup or a computer | `.github/linters/PSScriptAnalyzerSettings.psd1` |
 
-Each repository keeps an exact copy of the settings of the languages it uses
-and its `AGENTS.md` names these conventions; a change is made here, then copied
-to each repository.
+Each repository keeps an exact copy of the settings of the languages it uses,
+at the same path, and its `AGENTS.md` names these conventions; a change is made
+here, then copied to each repository.
+
+## The Folders
+
+| Folder or file | What it holds |
+| --- | --- |
+| `AGENTS.md` | What an AI model reads first in this repository |
+| `profile` | The profile page of the organization |
+| `assets/brand` | The brand kit: logos, banners and the program that draws them |
+| `conventions` | The conventions, one file per subject |
+| `.github/linters` | The settings of the linters, copied into each repository |
+| `.github/workflows` | The workflows the repositories call (`markdownlint.yml`) |
+| `workflow-templates` | The templates of those workflows |
+| `rulesets` | The rulesets each repository imports |
+| `.editorconfig`, `.gitattributes`, `.markdownlint.jsonc` | The settings every repository copies |
+| `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md` | What GitHub gives a repository that has none of its own |
