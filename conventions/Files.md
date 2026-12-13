@@ -24,6 +24,12 @@ says the rest.
 - **Width**: code is wrapped at 120 characters, Python at 100 (see
   [Python](Python.md)), Markdown prose at 80 (see [Markdown](Markdown.md)). A
   line that cannot be cut (a URL, a long text shown to the user) may go past it.
+- **Header**: since the repositories are public, every file of code (C#,
+  Python, AutoLISP, PowerShell, a script of a workflow) starts with a comment
+  that gives its name and what it holds, how it is run when it is a program,
+  then its copyright and its licence (`Copyright (C) <year> <author>`, the
+  licence of the repository). A file a program writes says so instead, and
+  names that program.
 - **Third-party code** (a library copied with its author's credit) is kept as
   it comes: never reformatted, re-encoded or re-indented, so that a new version
   can replace it and a difference with the original shows only what was
