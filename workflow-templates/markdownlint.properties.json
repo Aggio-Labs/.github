@@ -1,0 +1,7 @@
+{
+  "name": "Markdown (Aggio Labs)",
+  "description": "Checks the Markdown files with the latest markdownlint and the settings of Aggio Labs.",
+  "iconName": "octicon markdown",
+  "categories": ["Markdown"],
+  "filePatterns": ["\\.md$"]
+}
