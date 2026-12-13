@@ -12,6 +12,9 @@ on:
       - '.github/workflows/markdown.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   markdownlint:
     uses: Aggio-Labs/.github/.github/workflows/markdownlint.yml@main
