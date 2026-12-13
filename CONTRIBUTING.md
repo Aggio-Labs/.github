@@ -4,8 +4,8 @@ Thank you for your help. Every repository of Aggio Labs follows the same
 conventions, kept in
 [`Aggio-Labs/.github`](https://github.com/Aggio-Labs/.github/tree/main/conventions):
 read [Git](conventions/Git.md) and [Files](conventions/Files.md) first, then
-the convention of each language you change, and the `CONVENTIONS.md` and
-`AGENTS.md` of the repository.
+the convention of each language you change, and the `AGENTS.md` and
+`Conventions/README.md` of the repository.
 
 In short:
 
