@@ -2,8 +2,9 @@
 
 The convention every HTML page of Aggio Labs follows: the pages written by hand
 (the docs of a tool) and those a program writes (a docs website). It lives here,
-in `Aggio-Labs/.github`, with its settings (`.htmlvalidate.json`). The rules
-every text file follows are in [Files](Files.md).
+in `Aggio-Labs/.github`, with its settings
+(`.github/linters/.htmlvalidate.json`). The rules every text file follows are
+in [Files](Files.md).
 
 ## The Rule
 
@@ -28,13 +29,13 @@ every text file follows are in [Files](Files.md).
 
 ## In Each Repository
 
-- `.htmlvalidate.json` at its root is an exact copy of the one of
+- `.github/linters/.htmlvalidate.json` is an exact copy of the one of
   `Aggio-Labs/.github`, never edited apart.
-- Check before each commit that changes a page: `npx html-validate@latest
-  --ext htm,html <folders>`; a program that writes pages checks what it wrote
-  the same way.
+- Check before each commit that changes a page: `npx html-validate@latest -c
+  .github/linters/.htmlvalidate.json --ext htm,html <folders>`; a program that
+  writes pages checks what it wrote the same way.
 - A page of a third party kept as it comes (a licence, the docs of a library)
-  goes in a folder excluded in a `.htmlvalidateignore` of the repository.
+  is left out of the folders given to the check.
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 
 *Why: a valid page shows the same in every browser and reader, and a tool finds

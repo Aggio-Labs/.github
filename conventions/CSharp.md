@@ -2,7 +2,7 @@
 
 The convention every C# file of Aggio Labs follows. It lives here, in
 `Aggio-Labs/.github`, with its settings: the `[*.cs]` section of
-`.editorconfig` and `stylecop.json`. The rules every text file follows
+`.editorconfig` and `.github/linters/stylecop.json`. The rules every text file follows
 (encoding, indentation, width, header) are in [Files](Files.md).
 
 ## The Rule
@@ -72,10 +72,11 @@ The convention every C# file of Aggio Labs follows. It lives here, in
 
 - `.editorconfig` holds the `[*.cs]` section of the one of
   `Aggio-Labs/.github` with the rest of its copy (see [Files](Files.md)), and
-  `stylecop.json` at its root is an exact copy of the one of
+  `.github/linters/stylecop.json` is an exact copy of the one of
   `Aggio-Labs/.github`.
-- A `Directory.Build.props` above the projects turns the checks on for all of
-  them:
+- A `Directory.Build.props` above the projects (in the folder that holds
+  them, not at the root) turns the checks on for all of them, the path of
+  `stylecop.json` relative to it:
 
   ```xml
   <Project>
@@ -87,8 +88,8 @@ The convention every C# file of Aggio Labs follows. It lives here, in
     <ItemGroup>
       <PackageReference Include="StyleCop.Analyzers"
                         Version="1.2.0-beta.556" PrivateAssets="all" />
-      <AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json"
-                       Link="stylecop.json" />
+      <AdditionalFiles Link="stylecop.json" Include=
+        "$(MSBuildThisFileDirectory)../.github/linters/stylecop.json" />
     </ItemGroup>
   </Project>
   ```

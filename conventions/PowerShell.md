@@ -2,8 +2,8 @@
 
 The convention every PowerShell script of Aggio Labs follows (the scripts that
 build a setup or prepare a computer). It lives here, in `Aggio-Labs/.github`,
-with its settings (`PSScriptAnalyzerSettings.psd1`). The rules every text file
-follows are in [Files](Files.md).
+with its settings (`.github/linters/PSScriptAnalyzerSettings.psd1`). The rules
+every text file follows are in [Files](Files.md).
 
 ## The Rule
 
@@ -29,11 +29,11 @@ follows are in [Files](Files.md).
 
 ## In Each Repository
 
-- `PSScriptAnalyzerSettings.psd1` at its root is an exact copy of the one of
-  `Aggio-Labs/.github`, never edited apart: the PowerShell extension of VS Code
-  reads it.
+- `.github/linters/PSScriptAnalyzerSettings.psd1` is an exact copy of the one
+  of `Aggio-Labs/.github`, never edited apart; `.vscode/settings.json` gives it
+  to the PowerShell extension (`"powershell.scriptAnalysis.settingsPath"`).
 - Check before each commit that changes a script: `Invoke-ScriptAnalyzer -Path
-  . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1` (`Install-Module
+  . -Recurse -Settings .github/linters/PSScriptAnalyzerSettings.psd1` (`Install-Module
   PSScriptAnalyzer` once); `Invoke-Formatter` fixes the layout.
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 
