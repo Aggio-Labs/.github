@@ -1,8 +1,8 @@
 # CSS
 
 The convention every style sheet of Aggio Labs follows. It lives here, in
-`Aggio-Labs/.github`, with its settings (`.stylelintrc.json`). The rules every
-text file follows are in [Files](Files.md).
+`Aggio-Labs/.github`, with its settings (`.github/linters/.stylelintrc.json`).
+The rules every text file follows are in [Files](Files.md).
 
 ## The Rule
 
@@ -23,10 +23,12 @@ text file follows are in [Files](Files.md).
 
 ## In Each Repository
 
-- `.stylelintrc.json` at its root is an exact copy of the one of
-  `Aggio-Labs/.github`, never edited apart.
+- `.github/linters/.stylelintrc.json` is an exact copy of the one of
+  `Aggio-Labs/.github`, never edited apart; `.vscode/settings.json` gives it to
+  the Stylelint extension (`"stylelint.configFile"`).
 - Check before each commit that changes a sheet: `npx -p stylelint@latest -p
-  stylelint-config-standard@latest stylelint "**/*.css"`; `--fix` fixes most of
+  stylelint-config-standard@latest stylelint --config
+  .github/linters/.stylelintrc.json "**/*.css"`; `--fix` fixes most of
   what it finds, in a commit of its own.
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 

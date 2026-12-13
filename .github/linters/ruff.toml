@@ -1,6 +1,6 @@
 # The rules of Ruff (https://docs.astral.sh/ruff/) every Python file of Aggio Labs follows:
 # PEP 8 and PEP 257. The rule is conventions/Python.md of Aggio-Labs/.github, and this file
-# lives there: each repository keeps an exact copy at its root, never edited apart.
+# lives there: each repository keeps an exact copy in .github/linters, never edited apart.
 line-length = 100
 target-version = "py310"
 

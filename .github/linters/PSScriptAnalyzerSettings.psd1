@@ -1,7 +1,7 @@
 # The rules of PSScriptAnalyzer (https://github.com/PowerShell/PSScriptAnalyzer) every
 # PowerShell script of Aggio Labs follows. The rule is conventions/PowerShell.md of
-# Aggio-Labs/.github, and this file lives there: each repository keeps an exact copy at its
-# root, never edited apart.
+# Aggio-Labs/.github, and this file lives there: each repository keeps an exact copy in
+# .github/linters, never edited apart.
 @{
     Severity     = @('Error', 'Warning', 'Information')
 

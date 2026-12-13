@@ -2,7 +2,8 @@
 
 The convention every Python file of Aggio Labs follows (the scripts that build,
 check and publish). It lives here, in `Aggio-Labs/.github`, with its settings
-(`ruff.toml`). The rules every text file follows are in [Files](Files.md).
+(`.github/linters/ruff.toml`). The rules every text file follows are in
+[Files](Files.md).
 
 ## The Rule
 
@@ -38,14 +39,16 @@ check and publish). It lives here, in `Aggio-Labs/.github`, with its settings
 
 ## In Each Repository
 
-- `ruff.toml` at its root is an exact copy of the one of `Aggio-Labs/.github`,
-  never edited apart: the editors (the Ruff extension of VS Code) and the check
-  run by hand read it.
-- Check before each commit that changes a Python file: `ruff check .` and
-  `ruff format --check .` (`pip install ruff`, or `uvx ruff`). `ruff check
-  --fix` and `ruff format` fix most of what they find, in a commit of its own.
-- A folder of third-party code is excluded in a `[tool.ruff]` section of its
-  own `pyproject.toml`, never in the copy of `ruff.toml`.
+- `.github/linters/ruff.toml` is an exact copy of the one of
+  `Aggio-Labs/.github`, never edited apart; `.vscode/settings.json` gives it to
+  the Ruff extension of VS Code (`"ruff.configuration"`).
+- Check before each commit that changes a Python file: `ruff check --config
+  .github/linters/ruff.toml .` and `ruff format --config
+  .github/linters/ruff.toml --check .` (`pip install ruff`, or `uvx ruff`);
+  `ruff check --fix` and `ruff format` fix most of what they find, in a commit
+  of its own.
+- A folder of third-party code is left out of the paths given to the check
+  (`--extend-exclude`), never in the copy of `ruff.toml`.
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 
 *Why: PEP 8 and PEP 257 are what every Python programmer knows, and one fast
