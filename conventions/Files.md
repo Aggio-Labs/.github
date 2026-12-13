@@ -1,0 +1,53 @@
+# Files
+
+The convention every text file of Aggio Labs follows, whatever its language:
+its encoding, its line ends, its indentation and its width. It lives here, in
+`Aggio-Labs/.github`, with the settings that apply it (`.editorconfig` and
+`.gitattributes`). The convention of each language (C#, Python, AutoLISP...)
+says the rest.
+
+## The Rule
+
+- **Encoding**: UTF-8 without BOM. A file whose format asks for another
+  encoding (a file AutoCAD reads or writes, a CSV opened in Excel) keeps it, and
+  its repository says so in its own settings.
+- **Line ends**: LF in the repository; each computer gets its own in its working
+  copy (CRLF on Windows), whatever its git settings (`core.autocrlf`). A file
+  whose bytes are compared or read as they are (a witness file of a test, a
+  file AutoCAD reads byte by byte) is marked `-text` and never converted.
+- **Indentation**: spaces, never tabs: 4 by default (C#, Python, HTML, CSS,
+  PowerShell, Markdown lists), 2 for AutoLISP, XAML and XML, the .NET projects,
+  JSON and YAML.
+- **End of the file and of the lines**: every file ends with a line end; no
+  line ends with a space or a tab (but in Markdown, where two spaces are a line
+  break).
+- **Width**: code is wrapped at 120 characters, Python at 100 (see
+  [Python](Python.md)), Markdown prose at 80 (see [Markdown](Markdown.md)). A
+  line that cannot be cut (a URL, a long text shown to the user) may go past it.
+- **Third-party code** (a library copied with its author's credit) is kept as
+  it comes: never reformatted, re-encoded or re-indented, so that a new version
+  can replace it and a difference with the original shows only what was
+  changed on purpose. Its repository lists its folders in its own settings.
+
+## In Each Repository
+
+- `.editorconfig` at its root starts with an exact copy of the one of
+  `Aggio-Labs/.github`, down to the line `# --- This repository ---`; below
+  it, the repository adds its own sections: its third-party folders
+  (`charset`, `indent_*`, `insert_final_newline` and `trim_trailing_whitespace`
+  set to `unset`), the files written by AutoCAD or a tool in a format of their
+  own. Visual Studio, Rider and most editors read it; VS Code reads it with the
+  EditorConfig extension (`EditorConfig.EditorConfig`), which the repository
+  recommends in `.vscode/extensions.json`.
+- `.gitattributes` at its root starts the same way with the lines of the one of
+  `Aggio-Labs/.github` (`* text=auto`), then marks its own files `-text`.
+- A file that does not follow the rule is fixed in a commit of its own (`git
+  add --renormalize .` for the line ends), never in the middle of another
+  change, so the history of a file shows its real changes.
+- Its `AGENTS.md` names this convention, so every AI model follows it.
+
+*Why: the same bytes on every computer, whatever the editor and the git
+settings of each collaborator, so a change shows as the lines it touches and
+never as a whole file rewritten; UTF-8 is what every tool reads, and AutoCAD
+2021 and later reads it for AutoLISP; settings an editor applies by itself
+cost nobody an effort.*

@@ -1,0 +1,39 @@
+# The editor settings every repository of Aggio Labs follows (https://editorconfig.org). The
+# rule is conventions/Files.md of Aggio-Labs/.github, and this file lives there: each
+# repository starts its .editorconfig with an exact copy of it, down to the line
+# "# --- This repository ---", then adds its own sections below that line (its third-party
+# code, the files AutoCAD or a tool writes in a format of their own).
+
+root = true
+
+# Every text file: UTF-8 without BOM, indented with spaces, a final line end, no space at the
+# end of a line. The line ends are left to git (* text=auto of .gitattributes): LF in the
+# repository, the line ends of the computer in the working copy.
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Indented by 2: AutoLISP, XAML and the other XML files, the .NET projects, JSON, YAML.
+[*.{lsp,mnl,dcl,xaml,xml,csproj,props,targets,json,jsonc,yml,yaml,svg}]
+indent_size = 2
+
+# Markdown (conventions/Markdown.md): two spaces at the end of a line are a line break.
+[*.md]
+trim_trailing_whitespace = false
+
+# Code is wrapped at 120 characters, Python at 100 (conventions/Python.md); read by the
+# editors that show a margin.
+[*.{cs,lsp,mnl,ps1,psm1,psd1,htm,html,css,js}]
+max_line_length = 120
+
+[*.py]
+max_line_length = 100
+
+# Windows-only scripts keep CRLF.
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# --- This repository ---
