@@ -60,9 +60,9 @@ the Lisp family and the code of AggioCad. It lives here, in
 
 ## In Each Repository
 
-- The settings of the AutoLISP extension (`autodesk.autolispext`, recommended
-  in `.vscode/extensions.json`) are in `.vscode/settings.json`, so every editor
-  formats alike:
+- The formatter of the AutoLISP extension (`autodesk.autolispext`) takes these
+  settings, so every editor formats alike (where a repository keeps them, in
+  its own editor settings or not, is its choice):
 
   ```json
   {

@@ -4,7 +4,7 @@ The convention every repository of Aggio Labs follows for its Markdown files.
 It lives here, in `Aggio-Labs/.github`, with its settings
 (`.markdownlint.jsonc`) and the workflow that checks it
 (`.github/workflows/markdownlint.yml`): a change made here applies to every
-repository. The conventions of a repository (its `CONVENTIONS.md`, its
+repository. The conventions of a repository (its `Conventions/README.md`, its
 `AGENTS.md`) point here rather than repeat it.
 
 ## The Rule

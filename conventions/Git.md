@@ -21,10 +21,7 @@ GitHub that enforce it (`rulesets`).
       version kept apart (`release/1.x`);
     - never a name a tool makes up (`claude/project-thread-to2rcu`,
       `copilot/fix-123`, `patch-1`): an AI model whose tool gives it such a
-      name works on a branch it names by this rule instead;
-    - the changes of a period of work go together on one branch, committed
-      step by step, tried once and merged as one pull request; a fix found
-      while trying them goes on the same branch.
+      name works on a branch it names by this rule instead.
 - **Commits**: one commit per step that is done and leaves the product working,
   made when the step is done, never one commit for a whole session:
     - the files of the step only, staged by path (`git add <paths>`, never
@@ -51,8 +48,7 @@ GitHub that enforce it (`rulesets`).
   commit, never squashed or rebased, so each step keeps its commit; its branch
   is deleted by GitHub once merged.
 - **Releases**: the version is raised in a commit of its own; the tag
-  `v<version>` is a plain tag (`git tag v2.3 origin/main`, not `-a`), pushed by
-  the owner when the owner asks for the release.
+  `v<version>` is pushed by the owner, or when the owner asks for the release.
 
 ## In Each Repository
 
@@ -61,8 +57,9 @@ GitHub that enforce it (`rulesets`).
 - The rulesets of `rulesets` (Settings, Rules, Rulesets, New ruleset, Import a
   ruleset), each a JSON file:
     - `main.json`: `main` changed only by a pull request, never deleted or
-      force pushed; the workflows of GitHub Actions may still push to it (the
-      pictures or the ribbon built again);
+      force pushed; a repository whose workflows push to `main` adds GitHub
+      Actions (`Integration` 15368) to the `bypass_actors` of its own copy,
+      and says why in its conventions;
     - `branch-names.json`: a branch can be created only with a name of this
       rule (`main`, `feature/`, `fix/`, `refactor/`, `docs/`, `chore/`,
       `release/`, and those of Dependabot and GitHub Pages).

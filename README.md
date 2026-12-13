@@ -18,7 +18,7 @@ pull request).
 | [Markdown](conventions/Markdown.md) | Every Markdown file | `.markdownlint.jsonc` |
 | [C#](conventions/CSharp.md) | The plugins in .NET | `.editorconfig` (`[*.cs]`), `.github/linters/stylecop.json` |
 | [Python](conventions/Python.md) | The scripts that build, check and publish | `.github/linters/ruff.toml` |
-| [AutoLISP](conventions/AutoLisp.md) | The programs for AutoCAD | `.vscode/settings.json` of each repository |
+| [AutoLISP](conventions/AutoLisp.md) | The programs for AutoCAD | The settings of the formatter, in the convention |
 | [HTML](conventions/Html.md) | The pages of the docs | `.github/linters/.htmlvalidate.json` |
 | [CSS](conventions/Css.md) | The style sheets | `.github/linters/.stylelintrc.json` |
 | [PowerShell](conventions/PowerShell.md) | The scripts of a setup or a computer | `.github/linters/PSScriptAnalyzerSettings.psd1` |

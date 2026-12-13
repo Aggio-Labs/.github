@@ -43,8 +43,7 @@ says the rest.
   (`charset`, `indent_*`, `insert_final_newline` and `trim_trailing_whitespace`
   set to `unset`), the files written by AutoCAD or a tool in a format of their
   own. Visual Studio, Rider and most editors read it; VS Code reads it with the
-  EditorConfig extension (`EditorConfig.EditorConfig`), which the repository
-  recommends in `.vscode/extensions.json`.
+  EditorConfig extension (`EditorConfig.EditorConfig`).
 - `.gitattributes` at its root starts the same way with the lines of the one of
   `Aggio-Labs/.github` (`* text=auto`), then marks its own files `-text`.
 - A file that does not follow the rule is fixed in a commit of its own (`git
