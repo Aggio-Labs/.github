@@ -1,0 +1,11 @@
+{
+  "name": "Files (Aggio Labs)",
+  "description": "Checks every text file against .editorconfig and the shared part of .editorconfig and .gitattributes.",
+  "iconName": "octicon file",
+  "categories": [
+    "Text"
+  ],
+  "filePatterns": [
+    "\\.editorconfig$"
+  ]
+}

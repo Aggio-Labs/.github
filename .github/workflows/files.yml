@@ -1,0 +1,77 @@
+# Files: checks every text file of a repository of Aggio Labs against its .editorconfig
+# (encoding, line ends, tabs, final newline, trailing spaces) with the latest
+# editorconfig-checker, and checks that the shared part of its .editorconfig and .gitattributes
+# is the same as in Aggio-Labs/.github (see conventions/Files.md).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     files:
+#       uses: Aggio-Labs/.github/.github/workflows/files.yml@main
+#
+# (workflow-templates/files.yml proposes it in the Actions tab). The shared part is every line
+# above "# --- This repository ---"; the sections below it are the repository's own. The width
+# of a line is not checked unless max-line-length is true: a long text shown to the user may
+# go past it. The size of an indentation is left to the linter of each language: a line that
+# goes on is aligned under the one above it (AutoLISP, Python, Markdown lists).
+name: Files
+
+on:
+  workflow_call:
+    inputs:
+      exclude:
+        description: A regular expression of the paths editorconfig-checker leaves out.
+        type: string
+        default: ''
+      max-line-length:
+        description: Check the width of the lines too (max_line_length of .editorconfig).
+        type: boolean
+        default: false
+      settings-ref:
+        description: The branch or tag of Aggio-Labs/.github whose settings are used.
+        type: string
+        default: main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compare the shared part of .editorconfig and .gitattributes
+        if: github.repository != 'Aggio-Labs/.github'
+        env:
+          REF: ${{ inputs.settings-ref || 'main' }}
+        run: |
+          status=0
+          for f in .editorconfig .gitattributes; do
+            curl -fsSL "https://raw.githubusercontent.com/Aggio-Labs/.github/$REF/$f" -o "$RUNNER_TEMP/$f"
+            shared() { sed '/^# --- This repository ---$/q' "$1"; }
+            if [ ! -f "$f" ]; then
+              echo "::error::$f is missing: copy the one of Aggio-Labs/.github ($REF)."
+              status=1
+            elif ! cmp -s <(shared "$f") <(shared "$RUNNER_TEMP/$f"); then
+              echo "::error file=$f::Its shared part differs from Aggio-Labs/.github ($REF): copy it again."
+              diff <(shared "$RUNNER_TEMP/$f") <(shared "$f") || true
+              status=1
+            fi
+          done
+          exit $status
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check the files against .editorconfig
+        env:
+          EXCLUDE: ${{ inputs.exclude }}
+          WIDTH: ${{ inputs.max-line-length }}
+        run: |
+          args=(-disable-indent-size)
+          if [ -n "$EXCLUDE" ]; then args+=(-exclude "$EXCLUDE"); fi
+          if [ "$WIDTH" != "true" ]; then args+=(-disable-max-line-length); fi
+          npx --yes editorconfig-checker@latest "${args[@]}"

@@ -1,0 +1,55 @@
+# Python: checks the Python scripts of a repository of Aggio Labs with the latest Ruff (its
+# linter and its formatter) and the settings of .github/linters/ruff.toml of
+# Aggio-Labs/.github (see conventions/Python.md).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     python:
+#       uses: Aggio-Labs/.github/.github/workflows/python.yml@main
+#
+# (workflow-templates/python.yml proposes it in the Actions tab). The copy of ruff.toml a
+# repository keeps at .github/linters/ruff.toml, for its editors and the check run by hand,
+# must be the same as the one of Aggio-Labs/.github: the job fails when it differs.
+name: Python
+
+on:
+  workflow_call:
+    inputs:
+      paths:
+        description: The files and folders to check, separated by spaces (name a hidden folder).
+        type: string
+        default: '.'
+      settings-ref:
+        description: The branch or tag of Aggio-Labs/.github whose settings are used.
+        type: string
+        default: main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Take the settings of Aggio Labs
+        env:
+          REF: ${{ inputs.settings-ref || 'main' }}
+          FILE: .github/linters/ruff.toml
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/Aggio-Labs/.github/$REF/$FILE" -o "$RUNNER_TEMP/ruff.toml"
+          if [ "$GITHUB_REPOSITORY" != "Aggio-Labs/.github" ] && ! cmp -s "$FILE" "$RUNNER_TEMP/ruff.toml"; then
+            echo "::error file=$FILE::Missing, or not the copy of Aggio-Labs/.github ($REF): copy it again."
+            exit 1
+          fi
+
+      - name: Check the scripts with Ruff
+        env:
+          PATHS: ${{ inputs.paths || '.' }}
+        run: |
+          read -ra paths <<< "$PATHS"
+          pipx run ruff check --config .github/linters/ruff.toml --output-format github "${paths[@]}"
+          pipx run ruff format --check --config .github/linters/ruff.toml "${paths[@]}"

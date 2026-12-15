@@ -1,0 +1,11 @@
+{
+  "name": "HTML (Aggio Labs)",
+  "description": "Checks the pages with the latest html-validate and the settings of Aggio Labs.",
+  "iconName": "octicon code",
+  "categories": [
+    "HTML"
+  ],
+  "filePatterns": [
+    "\\.html?$"
+  ]
+}

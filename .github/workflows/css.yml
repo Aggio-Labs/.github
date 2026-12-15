@@ -1,0 +1,54 @@
+# CSS: checks the style sheets of a repository of Aggio Labs with the latest Stylelint,
+# stylelint-config-standard and the settings of .github/linters/.stylelintrc.json of
+# Aggio-Labs/.github (see conventions/Css.md).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     css:
+#       uses: Aggio-Labs/.github/.github/workflows/css.yml@main
+#
+# (workflow-templates/css.yml proposes it in the Actions tab). The copy of .stylelintrc.json a
+# repository keeps must be the same as the one of Aggio-Labs/.github: the job fails when it
+# differs.
+name: CSS
+
+on:
+  workflow_call:
+    inputs:
+      glob:
+        description: The style sheets to check, a glob of Stylelint.
+        type: string
+        default: '**/*.css'
+      settings-ref:
+        description: The branch or tag of Aggio-Labs/.github whose settings are used.
+        type: string
+        default: main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  css:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compare the settings with those of Aggio Labs
+        env:
+          REF: ${{ inputs.settings-ref || 'main' }}
+          FILE: .github/linters/.stylelintrc.json
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/Aggio-Labs/.github/$REF/$FILE" -o "$RUNNER_TEMP/settings"
+          if [ "$GITHUB_REPOSITORY" != "Aggio-Labs/.github" ] && ! cmp -s "$FILE" "$RUNNER_TEMP/settings"; then
+            echo "::error file=$FILE::Missing, or not the copy of Aggio-Labs/.github ($REF): copy it again."
+            exit 1
+          fi
+
+      - name: Check the style sheets with Stylelint
+        env:
+          GLOB: ${{ inputs.glob || '**/*.css' }}
+        run: |
+          npx --yes -p stylelint@latest -p stylelint-config-standard@latest \
+            stylelint --config .github/linters/.stylelintrc.json --formatter github "$GLOB"

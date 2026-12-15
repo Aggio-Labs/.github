@@ -1,0 +1,11 @@
+{
+  "name": "CSS (Aggio Labs)",
+  "description": "Checks the style sheets with the latest Stylelint and the settings of Aggio Labs.",
+  "iconName": "octicon paintbrush",
+  "categories": [
+    "CSS"
+  ],
+  "filePatterns": [
+    "\\.css$"
+  ]
+}
