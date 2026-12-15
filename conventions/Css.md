@@ -25,10 +25,12 @@ The rules every text file follows are in [Files](Files.md).
 
 - `.github/linters/.stylelintrc.json` is an exact copy of the one of
   `Aggio-Labs/.github`, never edited apart.
-- Check before each commit that changes a sheet: `npx -p stylelint@latest -p
-  stylelint-config-standard@latest stylelint --config
-  .github/linters/.stylelintrc.json "**/*.css"`; `--fix` fixes most of
-  what it finds, in a commit of its own.
+- Check before each commit that changes a sheet: `npm install --global
+  stylelint stylelint-config-standard` once, then `stylelint --config
+  .github/linters/.stylelintrc.json --config-basedir "$(npm root -g)"
+  "**/*.css"` (in bash or PowerShell; `--config-basedir` is where the
+  `extends` of the settings is found, which `npx` does not give); `--fix`
+  fixes most of what it finds, in a commit of its own.
 - `.github/workflows/css.yml` calls the shared workflow, which checks
   the sheets with the settings of `Aggio-Labs/.github`, and fails when
   the copy of the repository differs from them (the template *CSS (Aggio

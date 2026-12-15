@@ -50,5 +50,8 @@ jobs:
         env:
           GLOB: ${{ inputs.glob || '**/*.css' }}
         run: |
-          npx --yes -p stylelint@latest -p stylelint-config-standard@latest \
-            stylelint --config .github/linters/.stylelintrc.json --formatter github "$GLOB"
+          # Installed apart, so that the "extends" of the settings finds stylelint-config-standard.
+          npm install --no-save --prefix "$RUNNER_TEMP/stylelint" stylelint@latest \
+            stylelint-config-standard@latest
+          "$RUNNER_TEMP/stylelint/node_modules/.bin/stylelint" --config .github/linters/.stylelintrc.json \
+            --config-basedir "$RUNNER_TEMP/stylelint/node_modules" "$GLOB"
