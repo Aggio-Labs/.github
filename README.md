@@ -22,6 +22,9 @@ pull request).
 | [HTML](conventions/Html.md) | The pages of the docs | `.github/linters/.htmlvalidate.json` |
 | [CSS](conventions/Css.md) | The style sheets | `.github/linters/.stylelintrc.json` |
 | [PowerShell](conventions/PowerShell.md) | The scripts of a setup or a computer | `.github/linters/PSScriptAnalyzerSettings.psd1` |
+| [TypeScript](conventions/TypeScript.md) | The web apps, the Workers, the settings of Vite | `.github/linters/eslint.config.js`, `.github/linters/.prettierrc.json` |
+| [Svelte](conventions/Svelte.md) | The components of a web app | The settings of TypeScript |
+| [GitHub Actions](conventions/GitHubActions.md) | The workflows | None: actionlint needs none |
 
 Each repository keeps an exact copy of the settings of the languages it uses,
 at the same path, and its `AGENTS.md` names these conventions; a change is made
@@ -36,7 +39,7 @@ here, then copied to each repository.
 | `assets/brand` | The brand kit: logos, banners and the program that draws them |
 | `conventions` | The conventions, one file per subject |
 | `.github/linters` | The settings of the linters, copied into each repository |
-| `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml` |
+| `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `actions.yml` |
 | `workflow-templates` | The templates of those workflows |
 | `rulesets` | The rulesets each repository imports |
 | `.editorconfig`, `.gitattributes`, `.markdownlint.jsonc` | The settings every repository copies |
