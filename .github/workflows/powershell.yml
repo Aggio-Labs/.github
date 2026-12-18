@@ -54,7 +54,17 @@ jobs:
           Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
           Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force
           $settings = '.github/linters/PSScriptAnalyzerSettings.psd1'
-          $found = Invoke-ScriptAnalyzer -Path $env:SCRIPTS -Recurse -Settings $settings
+          # PSScriptAnalyzer sometimes stops on a NullReferenceException of its own, then passes
+          # when run again (PowerShell/PSScriptAnalyzer#1351): up to three tries.
+          for ($try = 1; ; $try++) {
+              try {
+                  $found = Invoke-ScriptAnalyzer -Path $env:SCRIPTS -Recurse -Settings $settings -ErrorAction Stop
+                  break
+              } catch {
+                  if ($try -ge 3) { throw }
+                  Write-Output "::warning::PSScriptAnalyzer stopped: $($_.Exception.Message) Try $($try + 1)."
+              }
+          }
           foreach ($f in $found) {
               $file = Resolve-Path -Relative $f.ScriptPath
               Write-Output "::error file=$file,line=$($f.Line)::$($f.RuleName): $($f.Message)"
