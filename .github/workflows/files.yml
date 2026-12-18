@@ -69,8 +69,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download --repo editorconfig-checker/editorconfig-checker \
-            --pattern 'ec-linux-amd64.tar.gz' --dir "$RUNNER_TEMP/ec"
-          tar -xzf "$RUNNER_TEMP/ec/ec-linux-amd64.tar.gz" -C "$RUNNER_TEMP/ec"
+            --pattern 'editorconfig-checker-linux-amd64.tar.gz' --dir "$RUNNER_TEMP/ec"
+          tar -xzf "$RUNNER_TEMP/ec/editorconfig-checker-linux-amd64.tar.gz" -C "$RUNNER_TEMP/ec"
 
       - name: Check the files against .editorconfig
         env:
@@ -80,4 +80,4 @@ jobs:
           args=(-disable-indent-size)
           if [ -n "$EXCLUDE" ]; then args+=(-exclude "$EXCLUDE"); fi
           if [ "$WIDTH" != "true" ]; then args+=(-disable-max-line-length); fi
-          "$RUNNER_TEMP/ec/bin/ec-linux-amd64" "${args[@]}"
+          "$RUNNER_TEMP/ec/editorconfig-checker" "${args[@]}"
