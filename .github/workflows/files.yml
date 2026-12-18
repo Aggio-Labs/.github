@@ -62,9 +62,15 @@ jobs:
           done
           exit $status
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
+      # The binary of the latest release, downloaded with the token of the run: the npm package
+      # fetches it from the API of GitHub without one, and the runners share its rate limit.
+      - name: Download editorconfig-checker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo editorconfig-checker/editorconfig-checker \
+            --pattern 'ec-linux-amd64.tar.gz' --dir "$RUNNER_TEMP/ec"
+          tar -xzf "$RUNNER_TEMP/ec/ec-linux-amd64.tar.gz" -C "$RUNNER_TEMP/ec"
 
       - name: Check the files against .editorconfig
         env:
@@ -74,4 +80,4 @@ jobs:
           args=(-disable-indent-size)
           if [ -n "$EXCLUDE" ]; then args+=(-exclude "$EXCLUDE"); fi
           if [ "$WIDTH" != "true" ]; then args+=(-disable-max-line-length); fi
-          npx --yes editorconfig-checker@latest "${args[@]}"
+          "$RUNNER_TEMP/ec/bin/ec-linux-amd64" "${args[@]}"
