@@ -1,0 +1,11 @@
+{
+  "name": "GitHub Actions (Aggio Labs)",
+  "description": "Checks the workflows of the repository with the latest actionlint.",
+  "iconName": "octicon workflow",
+  "categories": [
+    "Automation"
+  ],
+  "filePatterns": [
+    "^\\.github/workflows/"
+  ]
+}
