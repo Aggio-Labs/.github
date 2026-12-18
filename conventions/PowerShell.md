@@ -34,6 +34,17 @@ every text file follows are in [Files](Files.md).
 - Check before each commit that changes a script: `Invoke-ScriptAnalyzer -Path
   . -Recurse -Settings .github/linters/PSScriptAnalyzerSettings.psd1` (`Install-Module
   PSScriptAnalyzer` once); `Invoke-Formatter` fixes the layout.
+- `.github/workflows/powershell.yml` calls the shared workflow, which checks
+  the scripts with the settings of `Aggio-Labs/.github`, and fails when
+  the copy of the repository differs from them (the template *PowerShell (Aggio
+  Labs)* of the Actions tab writes it):
+
+  ```yaml
+  jobs:
+    powershell:
+      uses: Aggio-Labs/.github/.github/workflows/powershell.yml@main
+  ```
+
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 
 *Why: a script that builds a release runs on the computer of each collaborator

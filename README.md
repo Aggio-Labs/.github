@@ -36,7 +36,7 @@ here, then copied to each repository.
 | `assets/brand` | The brand kit: logos, banners and the program that draws them |
 | `conventions` | The conventions, one file per subject |
 | `.github/linters` | The settings of the linters, copied into each repository |
-| `.github/workflows` | The workflows the repositories call (`markdownlint.yml`) |
+| `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml` |
 | `workflow-templates` | The templates of those workflows |
 | `rulesets` | The rulesets each repository imports |
 | `.editorconfig`, `.gitattributes`, `.markdownlint.jsonc` | The settings every repository copies |

@@ -1,0 +1,58 @@
+# HTML: checks the pages of a repository of Aggio Labs with the latest html-validate and the
+# settings of .github/linters/.htmlvalidate.json of Aggio-Labs/.github (see
+# conventions/Html.md).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     html:
+#       uses: Aggio-Labs/.github/.github/workflows/html.yml@main
+#       with:
+#         paths: Docs
+#
+# (workflow-templates/html.yml proposes it in the Actions tab). The pages a repository leaves
+# out (generated, or not clean yet) are listed in its .htmlvalidateignore, as in .gitignore.
+# The copy of .htmlvalidate.json a repository keeps must be the same as the one of
+# Aggio-Labs/.github: the job fails when it differs.
+name: HTML
+
+on:
+  workflow_call:
+    inputs:
+      paths:
+        description: The files and folders to check, separated by spaces.
+        type: string
+        default: '.'
+      settings-ref:
+        description: The branch or tag of Aggio-Labs/.github whose settings are used.
+        type: string
+        default: main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compare the settings with those of Aggio Labs
+        env:
+          REF: ${{ inputs.settings-ref || 'main' }}
+          FILE: .github/linters/.htmlvalidate.json
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/Aggio-Labs/.github/$REF/$FILE" -o "$RUNNER_TEMP/settings"
+          if [ "$GITHUB_REPOSITORY" != "Aggio-Labs/.github" ] && ! cmp -s "$FILE" "$RUNNER_TEMP/settings"; then
+            echo "::error file=$FILE::Missing, or not the copy of Aggio-Labs/.github ($REF): copy it again."
+            exit 1
+          fi
+
+      - name: Check the pages with html-validate
+        env:
+          PATHS: ${{ inputs.paths || '.' }}
+        run: |
+          read -ra paths <<< "$PATHS"
+          npx --yes html-validate@latest --config .github/linters/.htmlvalidate.json --ext htm,html \
+            "${paths[@]}"

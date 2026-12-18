@@ -48,6 +48,17 @@ check and publish). It lives here, in `Aggio-Labs/.github`, with its settings
   of its own.
 - A folder of third-party code is left out of the paths given to the check
   (`--extend-exclude`), never in the copy of `ruff.toml`.
+- `.github/workflows/python.yml` calls the shared workflow, which checks
+  the Python files with the settings of `Aggio-Labs/.github`, and fails when
+  the copy of the repository differs from them (the template *Python (Aggio
+  Labs)* of the Actions tab writes it):
+
+  ```yaml
+  jobs:
+    python:
+      uses: Aggio-Labs/.github/.github/workflows/python.yml@main
+  ```
+
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 
 *Why: PEP 8 and PEP 257 are what every Python programmer knows, and one fast

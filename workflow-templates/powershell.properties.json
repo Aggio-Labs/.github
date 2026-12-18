@@ -1,0 +1,11 @@
+{
+  "name": "PowerShell (Aggio Labs)",
+  "description": "Checks the PowerShell scripts with the latest PSScriptAnalyzer and the settings of Aggio Labs.",
+  "iconName": "octicon terminal",
+  "categories": [
+    "PowerShell"
+  ],
+  "filePatterns": [
+    "\\.ps1$"
+  ]
+}

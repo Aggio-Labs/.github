@@ -1,0 +1,62 @@
+# PowerShell: checks the PowerShell scripts of a repository of Aggio Labs with the latest
+# PSScriptAnalyzer and the settings of .github/linters/PSScriptAnalyzerSettings.psd1 of
+# Aggio-Labs/.github (see conventions/PowerShell.md).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     powershell:
+#       uses: Aggio-Labs/.github/.github/workflows/powershell.yml@main
+#
+# (workflow-templates/powershell.yml proposes it in the Actions tab). The copy of
+# PSScriptAnalyzerSettings.psd1 a repository keeps must be the same as the one of
+# Aggio-Labs/.github: the job fails when it differs.
+name: PowerShell
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: The folder (or the script) to check, its sub-folders too.
+        type: string
+        default: '.'
+      settings-ref:
+        description: The branch or tag of Aggio-Labs/.github whose settings are used.
+        type: string
+        default: main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compare the settings with those of Aggio Labs
+        env:
+          REF: ${{ inputs.settings-ref || 'main' }}
+          FILE: .github/linters/PSScriptAnalyzerSettings.psd1
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/Aggio-Labs/.github/$REF/$FILE" -o "$RUNNER_TEMP/settings"
+          if [ "$GITHUB_REPOSITORY" != "Aggio-Labs/.github" ] && ! cmp -s "$FILE" "$RUNNER_TEMP/settings"; then
+            echo "::error file=$FILE::Missing, or not the copy of Aggio-Labs/.github ($REF): copy it again."
+            exit 1
+          fi
+
+      - name: Check the scripts with PSScriptAnalyzer
+        shell: pwsh
+        env:
+          SCRIPTS: ${{ inputs.path || '.' }}
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force
+          $settings = '.github/linters/PSScriptAnalyzerSettings.psd1'
+          $found = Invoke-ScriptAnalyzer -Path $env:SCRIPTS -Recurse -Settings $settings
+          foreach ($f in $found) {
+              $file = Resolve-Path -Relative $f.ScriptPath
+              Write-Output "::error file=$file,line=$($f.Line)::$($f.RuleName): $($f.Message)"
+          }
+          if ($found) { throw "PSScriptAnalyzer found $(@($found).Count) problem(s)." }

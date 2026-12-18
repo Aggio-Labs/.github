@@ -49,6 +49,18 @@ says the rest.
 - A file that does not follow the rule is fixed in a commit of its own (`git
   add --renormalize .` for the line ends), never in the middle of another
   change, so the history of a file shows its real changes.
+- `.github/workflows/files.yml` calls the shared workflow, which checks the
+  encoding, line ends, tabs and end of each file
+  (`editorconfig-checker`), and fails when the shared part of `.editorconfig`
+  or `.gitattributes` differs from `Aggio-Labs/.github` (the template *Files
+  (Aggio Labs)* of the Actions tab writes it):
+
+  ```yaml
+  jobs:
+    files:
+      uses: Aggio-Labs/.github/.github/workflows/files.yml@main
+  ```
+
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 
 *Why: the same bytes on every computer, whatever the editor and the git
