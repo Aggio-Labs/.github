@@ -1,0 +1,37 @@
+# Actions: checks the workflows of a repository of Aggio Labs (.github/workflows) with the latest
+# actionlint, which reads their syntax, their expressions and their scripts of shell (with
+# shellcheck) (see conventions/GitHubActions.md).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     actions:
+#       uses: Aggio-Labs/.github/.github/workflows/actions.yml@main
+#
+# (workflow-templates/actions.yml proposes it in the Actions tab). actionlint needs no settings.
+name: Actions
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # The binary of the latest release, downloaded with the token of the run, as in files.yml.
+      - name: Download actionlint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo rhysd/actionlint --pattern 'actionlint_*_linux_amd64.tar.gz' \
+            --dir "$RUNNER_TEMP/actionlint"
+          tar -xzf "$RUNNER_TEMP"/actionlint/actionlint_*_linux_amd64.tar.gz -C "$RUNNER_TEMP/actionlint"
+
+      - name: Check the workflows with actionlint
+        run: '"$RUNNER_TEMP/actionlint/actionlint" -color'
