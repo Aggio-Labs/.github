@@ -17,4 +17,5 @@
 - [ ] One commit per step, staged by path, no force push
 - [ ] The checks of the repository pass (its `AGENTS.md`)
 - [ ] Every new file has its header, every new function or member its comment
+- [ ] The credits name every service, model or library added (Credits)
 - [ ] The changelog has its entry, when the repository has one
