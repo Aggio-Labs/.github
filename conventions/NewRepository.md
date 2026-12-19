@@ -26,7 +26,7 @@ copies.
 
 | File | What it holds |
 | --- | --- |
-| `README.md` | What it is, for whom, how to install or use it, in plain words, then the map of its folders; the banner of the brand kit when it is a product |
+| `README.md` | What it is, for whom, how to install or use it, in plain words, its [Credits](Credits.md), then the map of its folders; the banner of the brand kit when it is a product |
 | `LICENSE` | The licence chosen by the owner (GNU GPL v3 for AggioCad) |
 | `AGENTS.md` | The entry point of every AI model (below) |
 | `Conventions/README.md` | The rules of this repository only, each with its reason; a larger topic in a file of its own beside it (`Conventions/<Topic>.md`); the rules of a language are not repeated, it points here |
@@ -66,7 +66,7 @@ Code, Codex, Cursor, Copilot, Gemini...).
   then the file of each topic it lists before changing what it covers.
 - The conventions of Aggio Labs, in
   <https://github.com/Aggio-Labs/.github/tree/main/conventions>: Git, Files,
-  Markdown, and those of the languages used here (<C#, Python...>).
+  Markdown, Credits, and those of the languages used here (<C#, Python...>).
 
 ## Checks to run
 
