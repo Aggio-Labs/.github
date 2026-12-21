@@ -63,6 +63,9 @@ pour fond clair (`_clair`) et une pour fond sombre (`_sombre`).
 - **AggioCad** (`produits/aggiocad`) : le logo officiel (le « ag » du symbole en
   ruban de papier rouge plié en facettes) et la bannière en anglais (« Plugin
   .NET AutoCAD ») et en français (« Extension .NET AutoCAD »), en rouge.
+- **Ordito** (`produits/ordito`) : une planète dans son anneau, tracée comme
+  la petite icône d'Ordito, et la bannière en anglais (« Drawing and BIM, with
+  Git and AI ») et en français (« Dessin et BIM, avec Git et IA »), en orange.
 
 Ces fichiers sont dessinés par `produits/build.py` (`pip install fonttools
 uharfbuzz`, puis `python assets/brand/produits/build.py`), jamais à la main : on
@@ -76,3 +79,7 @@ et ses textes.
 | Face ombrée | `#8C0E13` | `#B0161D` |
 | Face éclairée | `#E0373D` | `#FF6A6F` |
 | Texte | `#C4161C` | `#F2545B` |
+
+| Couleur Ordito | Fond clair | Fond sombre |
+| --- | --- | --- |
+| Trait et texte | `#D9622B` | `#F0875A` |

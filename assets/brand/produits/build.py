@@ -12,7 +12,9 @@
 # what it is ("Plugin .NET AutoCAD") over "by Aggio Labs". One colour for the whole banner.
 #
 # The mark of AggioCad: the "ag" of the symbol as a strip of red paper, folded in facets.
+# The mark of Ordito: a planet in its ring, in orange, drawn with the strokes of an icon.
 
+import math
 import os
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
@@ -151,6 +153,51 @@ def mark_origami(pal):
             (LOOP[0] * K, LOOP[1] * K), box)
 
 
+# --- The mark of Ordito: a planet in its ring, 200 x 200 ----------------------------------------
+# A circle and a tilted ellipse, drawn as strokes with round ends, like the small icon of Ordito.
+# The ring passes behind the planet at the top and in front of it at the bottom: its back half is
+# cut where the planet hides it, and the planet is cut a little around its front half.
+PLANET = (100, 100, 38)          # centre and radius of the planet
+RING = (86, 18, -22)             # half axes of the ring and its tilt, in degrees
+STROKE = 11                      # width of every stroke
+RING_GAP = 5                     # cut around the ring where it passes in front
+
+
+def _ellipse(t):
+    a, b, tilt = RING
+    c, s = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+    x, y = a * math.cos(t), b * math.sin(t)
+    return (PLANET[0] + x * c - y * s, PLANET[1] + x * s + y * c)
+
+
+def _arc(t0, t1, n=48):
+    """The ring from the angle t0 to t1, as a polyline."""
+    return 'M' + ' L'.join('%.2f %.2f' % _ellipse(t0 + (t1 - t0) * i / n) for i in range(n + 1))
+
+
+def mark_planet(pal):
+    """The planet in its ring: (its drawing, the top and bottom of the planet, the box of what it
+    draws), in a 200 box."""
+    cx, cy, r = PLANET
+    ink = pal['face']
+    stroke = 'fill="none" stroke="%s" stroke-width="%g" stroke-linecap="round"' % (ink, STROKE)
+    back, front = _arc(math.pi, 2 * math.pi), _arc(0, math.pi)
+    defs = ('<defs><mask id="behind" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">'
+            '<rect width="200" height="200" fill="#fff"/><circle cx="%g" cy="%g" r="%g" fill="#000"/></mask>'
+            '<mask id="before" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">'
+            '<rect width="200" height="200" fill="#fff"/><path d="%s" fill="none" stroke="#000" stroke-width="%g"/>'
+            '</mask></defs>' % (cx, cy, r + STROKE / 2 + RING_GAP, front, STROKE + 2 * RING_GAP))
+    body = ('<path d="%s" %s mask="url(#behind)"/>' % (back, stroke)
+            + '<circle cx="%g" cy="%g" r="%g" %s mask="url(#before)"/>' % (cx, cy, r, stroke)
+            + '<path d="%s" %s/>' % (front, stroke))
+    pts = [_ellipse(2 * math.pi * i / 360) for i in range(360)]
+    xs = [p[0] for p in pts] + [cx - r, cx + r]
+    ys = [p[1] for p in pts] + [cy - r, cy + r]
+    h = STROKE / 2 + 1
+    box = tuple(round(v) for v in (min(xs) - h, min(ys) - h, max(xs) - min(xs) + 2 * h, max(ys) - min(ys) + 2 * h))
+    return defs + body, (cy - r - STROKE / 2, cy + r + STROKE / 2), box
+
+
 # --- The products ------------------------------------------------------------------------------
 PRODUCTS = {
     'aggiocad': {
@@ -164,6 +211,19 @@ PRODUCTS = {
         'lines': {
             'en': ('Plugin .NET AutoCAD', 'by Aggio Labs'),
             'fr': ('Extension .NET AutoCAD', 'par Aggio Labs'),
+        },
+    },
+    'ordito': {
+        'name': 'Ordito',
+        'word': 'ordito',
+        'mark': mark_planet,
+        'themes': {
+            'clair': {'face': '#D9622B', 'text': '#D9622B'},
+            'sombre': {'face': '#F0875A', 'text': '#F0875A'},
+        },
+        'lines': {
+            'en': ('Drawing and BIM, with Git and AI', 'by Aggio Labs'),
+            'fr': ('Dessin et BIM, avec Git et IA', 'par Aggio Labs'),
         },
     },
 }
