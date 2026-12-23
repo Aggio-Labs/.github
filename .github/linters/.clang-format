@@ -1,0 +1,19 @@
+# The layout clang-format (https://clang.llvm.org/docs/ClangFormat.html) gives every Godot
+# shader of Aggio Labs: the style guide of Godot, tabs and 100 characters. The rule is
+# conventions/GodotShader.md of Aggio-Labs/.github, and this file lives there: each repository
+# keeps an exact copy in .github/linters, never edited apart.
+BasedOnStyle: LLVM
+AlignAfterOpenBracket: DontAlign
+AlignOperands: DontAlign
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+ColumnLimit: 100
+ContinuationIndentWidth: 8
+IndentPPDirectives: None
+IndentWidth: 4
+InsertBraces: true
+ReflowComments: false
+TabWidth: 4
+UseTab: ForContinuationAndIndentation

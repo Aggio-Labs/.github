@@ -1,0 +1,24 @@
+# The rules of gdlint (https://github.com/Scony/godot-gdscript-toolkit) every GDScript file of
+# Aggio Labs follows: its default rules, but for these settings. The rule is
+# conventions/GDScript.md of Aggio-Labs/.github, and this file lives there: each repository
+# keeps an exact copy at its root, where gdlint looks for it, never edited apart.
+
+# A name of the engine can be taken with a "_" at its end (range_, visible_), and a variable set
+# once, when the script is loaded, is written as the constant it stands for (static var RATES).
+class-variable-name: (_?[a-z][a-z0-9]*(_[a-z0-9]+)*_?|_?[A-Z][A-Z0-9]*(_[A-Z0-9]+)*)
+function-argument-name: _?[a-z][a-z0-9]*(_[a-z0-9]+)*_?
+function-variable-name: _?[a-z][a-z0-9]*(_[a-z0-9]+)*_?
+loop-variable-name: _?[a-z][a-z0-9]*(_[a-z0-9]+)*_?
+
+# A class that gives a whole module its one entry has as many functions as the module needs.
+disable:
+  - max-public-methods
+
+# The width gdformat writes. It cuts the code, not the comments: they are cut by hand.
+max-line-length: 100
+
+# The code of others, and what Godot writes.
+excluded_directories: !!set
+  .git: null
+  .godot: null
+  addons: null

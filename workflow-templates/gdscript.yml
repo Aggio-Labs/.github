@@ -1,0 +1,23 @@
+# GDScript: checks the scripts and the shaders of this Godot project with gdlint, gdformat,
+# clang-format and the settings of Aggio Labs (the shared workflow of Aggio-Labs/.github, see its
+# conventions). Copy .gdlintrc and .github/linters/.clang-format of Aggio-Labs/.github to the
+# same paths here too, for the check run by hand.
+name: GDScript
+
+on:
+  push:
+    paths:
+      - '**/*.gd'
+      - '**/*.gdshader'
+      - '**/*.gdshaderinc'
+      - '.gdlintrc'
+      - '.github/linters/.clang-format'
+      - '.github/workflows/gdscript.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gdscript:
+    uses: Aggio-Labs/.github/.github/workflows/gdscript.yml@main
