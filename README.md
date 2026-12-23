@@ -25,6 +25,9 @@ pull request).
 | [PowerShell](conventions/PowerShell.md) | The scripts of a setup or a computer | `.github/linters/PSScriptAnalyzerSettings.psd1` |
 | [TypeScript](conventions/TypeScript.md) | The web apps, the Workers, the settings of Vite | `.github/linters/eslint.config.js`, `.github/linters/.prettierrc.json` |
 | [Svelte](conventions/Svelte.md) | The components of a web app | The settings of TypeScript |
+| [GDScript](conventions/GDScript.md) | The games and the modules made with Godot | `.gdlintrc` |
+| [Godot Shaders](conventions/GodotShader.md) | The shaders of Godot | `.github/linters/.clang-format` |
+| [Shell](conventions/Shell.md) | The scripts of macOS and Linux | None: ShellCheck and shfmt need none |
 | [GitHub Actions](conventions/GitHubActions.md) | The workflows | None: actionlint needs none |
 
 Each repository keeps an exact copy of the settings of the languages it uses,
@@ -40,8 +43,9 @@ here, then copied to each repository.
 | `assets/brand` | The brand kit: logos, banners and the program that draws them |
 | `conventions` | The conventions, one file per subject |
 | `.github/linters` | The settings of the linters, copied into each repository |
-| `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `actions.yml` |
+| `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `gdscript.yml`, `shell.yml`, `actions.yml` |
 | `workflow-templates` | The templates of those workflows |
 | `rulesets` | The rulesets each repository imports |
 | `.editorconfig`, `.gitattributes`, `.markdownlint.jsonc` | The settings every repository copies |
+| `.gdlintrc` | The settings of gdlint, copied by the repositories that use Godot |
 | `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md` | What GitHub gives a repository that has none of its own |

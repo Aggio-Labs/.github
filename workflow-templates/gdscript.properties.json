@@ -1,0 +1,12 @@
+{
+  "name": "GDScript (Aggio Labs)",
+  "description": "Checks the scripts and the shaders of a Godot project with gdlint, gdformat and clang-format.",
+  "iconName": "octicon code",
+  "categories": [
+    "GDScript"
+  ],
+  "filePatterns": [
+    "^project\\.godot$",
+    "\\.gd$"
+  ]
+}

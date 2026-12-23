@@ -1,0 +1,17 @@
+# Shell: checks the shell scripts of this repository with ShellCheck and shfmt (the shared
+# workflow of Aggio-Labs/.github, see its conventions).
+name: Shell
+
+on:
+  push:
+    paths:
+      - '**/*.sh'
+      - '.github/workflows/shell.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    uses: Aggio-Labs/.github/.github/workflows/shell.yml@main

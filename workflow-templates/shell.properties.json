@@ -1,0 +1,11 @@
+{
+  "name": "Shell (Aggio Labs)",
+  "description": "Checks the shell scripts with the latest ShellCheck and shfmt.",
+  "iconName": "octicon terminal",
+  "categories": [
+    "Shell"
+  ],
+  "filePatterns": [
+    "\\.sh$"
+  ]
+}
