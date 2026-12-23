@@ -33,12 +33,14 @@ plugins of AutoCAD, which follow the look of AutoCAD.
 
 | Neutral | Property | Light | Dark |
 | --- | --- | --- | --- |
-| Background | `--background` | `#f6f8fc` | `#0c1120` |
-| Cards, fields, second buttons | `--surface` | `#fff` | `#151c30` |
-| Text | `--text` | `#141b2b` | `#eef1f8` |
-| Quiet text | `--text-muted` | `#525d72` | `#a5afc4` |
-| Lines | `--line` | `#d5dbe8` | `#2a334a` |
+| Background | `--background` | `#f6f8fc` | `#191919` |
+| Cards, fields, second buttons | `--surface` | `#fff` | `#252525` |
+| Text | `--text` | `#141b2b` | `#f2f2f2` |
+| Quiet text | `--text-muted` | `#525d72` | `#adadad` |
+| Lines | `--line` | `#d5dbe8` | `#3b3b3b` |
 
+- The greys of the dark mode have no tint, so they go with the colour of any
+  application. No other dark blue or black is used for a background.
 - **A colour that means something stays with its application**: the zones of
   Bandolo, the branches of Trama, the materials of Ordito, an error. It is
   never the only sign: a text or a shape says the same.
@@ -167,11 +169,11 @@ layout; they follow the colours, the font, the shapes and the bar.
       :root {
           --accent: #5cc9bb;
           --note: #0d2a2a;
-          --background: #0c1120;
-          --surface: #151c30;
-          --text: #eef1f8;
-          --text-muted: #a5afc4;
-          --line: #2a334a;
+          --background: #191919;
+          --surface: #252525;
+          --text: #f2f2f2;
+          --text-muted: #adadad;
+          --line: #3b3b3b;
       }
   }
   ```
