@@ -22,6 +22,7 @@ pull request).
 | [AutoLISP](conventions/AutoLisp.md) | The programs for AutoCAD | The settings of the formatter, in the convention |
 | [HTML](conventions/Html.md) | The pages of the docs | `.github/linters/.htmlvalidate.json` |
 | [CSS](conventions/Css.md) | The style sheets | `.github/linters/.stylelintrc.json` |
+| [Web Design](conventions/WebDesign.md) | The look of the web apps: colours, font, shapes, home page | The colours and the names of the properties, in the convention |
 | [PowerShell](conventions/PowerShell.md) | The scripts of a setup or a computer | `.github/linters/PSScriptAnalyzerSettings.psd1` |
 | [TypeScript](conventions/TypeScript.md) | The web apps, the Workers, the settings of Vite | `.github/linters/eslint.config.js`, `.github/linters/.prettierrc.json` |
 | [Svelte](conventions/Svelte.md) | The components of a web app | The settings of TypeScript |
@@ -41,6 +42,7 @@ here, then copied to each repository.
 | `AGENTS.md` | What an AI model reads first in this repository |
 | `profile` | The profile page of the organization |
 | `assets/brand` | The brand kit: logos, banners and the program that draws them |
+| `assets/web` | What the web apps copy: the menu that goes from one to another |
 | `conventions` | The conventions, one file per subject |
 | `.github/linters` | The settings of the linters, copied into each repository |
 | `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `gdscript.yml`, `shell.yml`, `actions.yml` |
