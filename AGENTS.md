@@ -16,8 +16,8 @@ the end of the README.
   Repository](conventions/NewRepository.md) for what a repository starts with.
 - A convention and its settings change together, in the same pull request: the
   rule in `conventions`, its setting in `.github/linters` (or at the root for
-  `.editorconfig`, `.gitattributes` and `.markdownlint.jsonc`), with the reason
-  for the rule. Each repository then copies the settings again.
+  `.editorconfig`, `.gitattributes`, `.markdownlint.jsonc` and `.gdlintrc`), with
+  the reason for the rule. Each repository then copies the settings again.
 - The logos and banners are drawn by `assets/brand/produits/build.py`, never
   edited by hand.
 

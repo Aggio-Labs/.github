@@ -16,20 +16,23 @@ says the rest.
   whose bytes are compared or read as they are (a witness file of a test, a
   file AutoCAD reads byte by byte) is marked `-text` and never converted.
 - **Indentation**: spaces, never tabs: 4 by default (C#, Python, HTML, CSS,
-  PowerShell, Markdown lists), 2 for AutoLISP, XAML and XML, the .NET projects,
-  JSON and YAML.
+  PowerShell, shell, Markdown lists), 2 for AutoLISP, XAML and XML, the .NET
+  projects, JSON and YAML. Only [GDScript](GDScript.md) and the
+  [shaders of Godot](GodotShader.md) keep the tabs their editor writes; a
+  repository that has some says so in its own settings.
 - **End of the file and of the lines**: every file ends with a line end; no
   line ends with a space or a tab (but in Markdown, where two spaces are a line
   break).
 - **Width**: code is wrapped at 120 characters, Python at 100 (see
-  [Python](Python.md)), Markdown prose at 80 (see [Markdown](Markdown.md)). A
-  line that cannot be cut (a URL, a long text shown to the user) may go past it.
+  [Python](Python.md)) and GDScript too, Markdown prose at 80 (see
+  [Markdown](Markdown.md)). A line that cannot be cut (a URL, a long text shown
+  to the user) may go past it.
 - **Header**: since the repositories are public, every file of code (C#,
-  Python, AutoLISP, PowerShell, a script of a workflow) starts with a comment
-  that gives its name and what it holds, how it is run when it is a program,
-  then its copyright and its licence (`Copyright (C) <year> <author>`, the
-  licence of the repository). A file a program writes says so instead, and
-  names that program.
+  Python, AutoLISP, PowerShell, GDScript, shell, a script of a workflow) starts
+  with a comment that gives its name and what it holds, how it is run when it is
+  a program, then its copyright and its licence (`Copyright (C) <year>
+  <author>`, the licence of the repository). A file a program writes says so
+  instead, and names that program.
 - **Third-party code** (a library copied with its author's credit) is kept as
   it comes: never reformatted, re-encoded or re-indented, so that a new version
   can replace it and a difference with the original shows only what was
