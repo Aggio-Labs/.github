@@ -42,6 +42,7 @@ here, then copied to each repository.
 | `AGENTS.md` | What an AI model reads first in this repository |
 | `profile` | The profile page of the organization |
 | `assets/brand` | The brand kit: logos, banners and the program that draws them |
+| `assets/web` | What the web apps copy: the menu that goes from one to another |
 | `conventions` | The conventions, one file per subject |
 | `.github/linters` | The settings of the linters, copied into each repository |
 | `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `gdscript.yml`, `shell.yml`, `actions.yml` |

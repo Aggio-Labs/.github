@@ -21,7 +21,7 @@ plugins of AutoCAD, which follow the look of AutoCAD.
 | Application | Bar | Action | Note | Action on dark | Note on dark |
 | --- | --- | --- | --- | --- | --- |
 | Bandolo | `#06423c` | `#0b6b62` | `#e0efec` | `#5cc9bb` | `#0d2a2a` |
-| Trama | `#0a1f4f` | `#0b3fa8` | `#e3e8f5` | `#9dbaff` | `#151f3d` |
+| Trama | `#0a1f4f` | `#0b3fa8` | `#e3e8f5` | `#9dbaff` | `#1b2a52` |
 | Ordito | `#5c260b` | `#b04a18` | `#f8e8e0` | `#f0875a` | `#2e1a12` |
 
 - **Bar** is the bar at the top, in light and in dark mode, its text white.
@@ -66,10 +66,41 @@ plugins of AutoCAD, which follow the look of AutoCAD.
 
 ### The Bar
 
-The same on every page, 52 px high: the mark and the short name of the
-application on the left (*Bandolo*, not *Bandolo - Organigramme à bulles*), a
-link to <https://aggiolabs.com> and the language on the right. An application
-adds its own controls between the two.
+The same on every page, 52 px high: on the left, the mark and the short name of
+the application (*Bandolo*, not *Bandolo - Organigramme à bulles*), which open
+the menu of the applications; on the right, the language. An application adds
+its own controls between the two.
+
+### The Menu of the Applications
+
+The mark, the name and a small arrow are one button. It opens, under the bar, a
+menu that goes from one application to another, the same in each:
+
+| Entry | Address | French | English |
+| --- | --- | --- | --- |
+| Bandolo | <https://bandolo.aggiolabs.app/> | Un programme en bulles | A program in bubbles |
+| Ordito | <https://ordito.aggiolabs.app/> | Un bâtiment en mots | A building in words |
+| Trama | <https://trama.aggiolabs.app/> | Un dépôt GitHub en graphe | A GitHub repository as a graph |
+| (last, under a line) | <https://aggiolabs.com/> | Toutes les applications d'Aggio Labs | All the applications of Aggio Labs |
+
+- The order never changes (alphabetical), and the application open is in it
+  too, on the colour of its note, with `aria-current="page"`: it leads to its
+  home page. Each mark is in the colour of its application.
+- The names are never translated; an application in other languages translates
+  the sentences. In English, the last entry leads to
+  <https://aggiolabs.com/en/>.
+- The links open in the same tab. An application that holds work not saved
+  saves it, or asks, before it is left.
+- It closes with Escape, a touch outside it, or its button. It is made with the
+  `popover` of HTML, which does this without a script. Safari before 18.3 does
+  not close it on a touch outside: the button does.
+- On a phone it is as wide as the screen, less 12 px on each side, 340 px at
+  most; each entry is at least 44 px high.
+- It is copied from `assets/web/app-menu.html` and `assets/web/app-menu.css`.
+  Only the mark and the name of the button, the entry open and the language
+  change. A framework may write the same elements its own way.
+- A new application is added to this table and to these two files first, then
+  to each application.
 
 ### The Home Page
 
