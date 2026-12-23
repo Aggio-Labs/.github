@@ -22,6 +22,7 @@ pull request).
 | [AutoLISP](conventions/AutoLisp.md) | The programs for AutoCAD | The settings of the formatter, in the convention |
 | [HTML](conventions/Html.md) | The pages of the docs | `.github/linters/.htmlvalidate.json` |
 | [CSS](conventions/Css.md) | The style sheets | `.github/linters/.stylelintrc.json` |
+| [Web Design](conventions/WebDesign.md) | The look of the web apps: colours, font, shapes, home page | The colours and the names of the properties, in the convention |
 | [PowerShell](conventions/PowerShell.md) | The scripts of a setup or a computer | `.github/linters/PSScriptAnalyzerSettings.psd1` |
 | [TypeScript](conventions/TypeScript.md) | The web apps, the Workers, the settings of Vite | `.github/linters/eslint.config.js`, `.github/linters/.prettierrc.json` |
 | [Svelte](conventions/Svelte.md) | The components of a web app | The settings of TypeScript |

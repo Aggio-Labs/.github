@@ -45,6 +45,9 @@ motion. »
 | Blanc | `#FFFFFF` |
 | Bleu pâle (texte secondaire sur fond bleu) | `#C9D4EE` |
 
+Les couleurs de chaque application web (Bandolo, Trama, Ordito) sont dans la
+convention [Web Design](../../conventions/WebDesign.md).
+
 ## Notes
 
 - Dans les versions **avec fond**, le croisement du ruban est découpé par la
