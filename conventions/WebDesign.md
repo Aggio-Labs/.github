@@ -1,10 +1,12 @@
 # Web Design
 
-The look every web application of Aggio Labs shares, with each other and with
-<https://aggiolabs.com>: Bandolo, Trama, Ordito and those to come. It lives
-here, in `Aggio-Labs/.github`. How a sheet is written is in [CSS](Css.md), how a
-page is written in [HTML](Html.md). The plugins of AutoCAD follow the look of
-AutoCAD, not this one.
+The look the web applications of Aggio Labs share: Bandolo, Trama, Ordito and
+those to come. It lives here, in `Aggio-Labs/.github`. How a sheet is written is
+in [CSS](Css.md), how a page is written in [HTML](Html.md).
+
+It does not cover <https://aggiolabs.com>, which is not an application and keeps
+a look of its own (it shares the font and the blue of the brand), nor the
+plugins of AutoCAD, which follow the look of AutoCAD.
 
 ## The Rule
 
@@ -27,7 +29,6 @@ AutoCAD, not this one.
   the mark, the bullets and the links. In dark mode, the mark, the bullets and
   the links take **Action on dark**.
 - **Note** is the background of the note, its text in the colour of the text.
-- The website of Aggio Labs keeps the blue of the brand (`#0b3fa8`).
 - A new application takes a colour no other has, added to this table first.
 
 | Neutral | Property | Light | Dark |
