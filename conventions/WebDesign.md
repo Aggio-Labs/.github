@@ -81,14 +81,14 @@ menu that goes from one application to another, the same in each:
 | Bandolo | <https://bandolo.aggiolabs.app/> | Un programme en bulles | A program in bubbles |
 | Ordito | <https://ordito.aggiolabs.app/> | Un bâtiment en mots | A building in words |
 | Trama | <https://trama.aggiolabs.app/> | Un dépôt GitHub en graphe | A GitHub repository as a graph |
-| (last, under a line) | <https://aggiolabs.com/> | Toutes les applications d'Aggio Labs | All the applications of Aggio Labs |
+| (last, under a line) | <https://aggiolabs.app/> | Toutes les applications d'Aggio Labs | All the applications of Aggio Labs |
 
 - The order never changes (alphabetical), and the application open is in it
   too, on the colour of its note, with `aria-current="page"`: it leads to its
   home page. Each mark is in the colour of its application.
 - The names are never translated; an application in other languages translates
   the sentences. In English, the last entry leads to
-  <https://aggiolabs.com/en/>.
+  <https://aggiolabs.app/en/>.
 - The links open in the same tab. An application that holds work not saved
   saves it, or asks, before it is left.
 - It closes with Escape, a touch outside it, or its button. It is made with the
