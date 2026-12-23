@@ -1,0 +1,40 @@
+# Shell: checks the shell scripts of a repository of Aggio Labs (*.sh) with the latest ShellCheck
+# and the latest shfmt (see conventions/Shell.md).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     shell:
+#       uses: Aggio-Labs/.github/.github/workflows/shell.yml@main
+#
+# (workflow-templates/shell.yml proposes it in the Actions tab). Neither tool needs settings.
+name: Shell
+
+on:
+  workflow_call:
+    inputs:
+      exclude:
+        description: A regular expression of the paths left out (third-party code).
+        type: string
+        default: '^addons/'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the scripts with ShellCheck and shfmt
+        env:
+          EXCLUDE: ${{ inputs.exclude || '^addons/' }}
+        run: |
+          mapfile -t scripts < <(git ls-files '*.sh' | grep -vE "$EXCLUDE")
+          if [ ${#scripts[@]} -eq 0 ]; then echo "No script to check."; exit 0; fi
+          status=0
+          pipx run --spec shellcheck-py shellcheck "${scripts[@]}" || status=1
+          pipx run --spec shfmt-py shfmt -i 4 -ci -d "${scripts[@]}" || status=1
+          exit $status
