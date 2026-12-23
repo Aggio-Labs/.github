@@ -71,6 +71,26 @@ the application (*Bandolo*, not *Bandolo - Organigramme à bulles*), which open
 the menu of the applications; on the right, the language. An application adds
 its own controls between the two.
 
+### The Bar of the Browser
+
+The colour of a page stays in the page: the bar and the tabs of the browser
+keep a neutral grey, on every website of Aggio Labs (the applications,
+<https://aggiolabs.app> and <https://aggiolabs.com>). Every page has, in its
+`<head>`, these two lines in this order:
+
+```html
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1c1e">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2">
+```
+
+- They are written in the HTML, never added or changed by a script: Vivaldi on
+  a phone or a tablet reads them only once.
+- They are not left out: a browser without them may choose a colour of its own
+  from the page. The dark one is first, for a browser that reads only one.
+- A web manifest takes the same grey (`"theme_color": "#1c1c1e"`).
+- The bar of the page is never `position: fixed` or `sticky`: Safari since
+  version 26 can take the colour of such an element for its own bar.
+
 ### The Menu of the Applications
 
 The mark, the name and a small arrow are one button. It opens, under the bar, a
