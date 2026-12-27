@@ -1,3 +1,3 @@
 """A sample."""
 
-print("ok")
+print('ok')
