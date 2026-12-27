@@ -35,13 +35,27 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # By git, and not from raw.githubusercontent.com, which often answers 503 to the runners.
+      # A failure of the network is tried again before the job fails.
+      - name: Download the settings of Aggio Labs
+        env:
+          REF: ${{ inputs.settings-ref || 'main' }}
+        run: |
+          for try in 1 2 3 4 5; do
+            git clone --quiet --depth 1 --branch "$REF" https://github.com/Aggio-Labs/.github \
+              "$RUNNER_TEMP/aggio" && exit 0
+            echo "Try $try failed."
+            sleep $((try * 5))
+          done
+          echo "::error::The settings of Aggio-Labs/.github ($REF) could not be downloaded: run the job again."
+          exit 1
+
       - name: Compare the settings with those of Aggio Labs
         env:
           REF: ${{ inputs.settings-ref || 'main' }}
           FILE: .github/linters/PSScriptAnalyzerSettings.psd1
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/Aggio-Labs/.github/$REF/$FILE" -o "$RUNNER_TEMP/settings"
-          if [ "$GITHUB_REPOSITORY" != "Aggio-Labs/.github" ] && ! cmp -s "$FILE" "$RUNNER_TEMP/settings"; then
+          if [ "$GITHUB_REPOSITORY" != "Aggio-Labs/.github" ] && ! cmp -s "$FILE" "$RUNNER_TEMP/aggio/$FILE"; then
             echo "::error file=$FILE::Missing, or not the copy of Aggio-Labs/.github ($REF): copy it again."
             exit 1
           fi

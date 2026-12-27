@@ -42,6 +42,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # By git, and not from raw.githubusercontent.com, which often answers 503 to the runners.
+      # A failure of the network is tried again before the job fails.
+      - name: Download the settings of Aggio Labs
+        env:
+          REF: ${{ inputs.settings-ref || 'main' }}
+        run: |
+          for try in 1 2 3 4 5; do
+            git clone --quiet --depth 1 --branch "$REF" https://github.com/Aggio-Labs/.github \
+              "$RUNNER_TEMP/aggio" && exit 0
+            echo "Try $try failed."
+            sleep $((try * 5))
+          done
+          echo "::error::The settings of Aggio-Labs/.github ($REF) could not be downloaded: run the job again."
+          exit 1
+
       - name: Compare the shared part of .editorconfig and .gitattributes
         if: github.repository != 'Aggio-Labs/.github'
         env:
@@ -49,14 +64,13 @@ jobs:
         run: |
           status=0
           for f in .editorconfig .gitattributes; do
-            curl -fsSL "https://raw.githubusercontent.com/Aggio-Labs/.github/$REF/$f" -o "$RUNNER_TEMP/$f"
             shared() { sed '/^# --- This repository ---$/q' "$1"; }
             if [ ! -f "$f" ]; then
               echo "::error::$f is missing: copy the one of Aggio-Labs/.github ($REF)."
               status=1
-            elif ! cmp -s <(shared "$f") <(shared "$RUNNER_TEMP/$f"); then
+            elif ! cmp -s <(shared "$f") <(shared "$RUNNER_TEMP/aggio/$f"); then
               echo "::error file=$f::Its shared part differs from Aggio-Labs/.github ($REF): copy it again."
-              diff <(shared "$RUNNER_TEMP/$f") <(shared "$f") || true
+              diff <(shared "$RUNNER_TEMP/aggio/$f") <(shared "$f") || true
               status=1
             fi
           done
