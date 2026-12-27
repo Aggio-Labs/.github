@@ -18,6 +18,12 @@ rules every text file follows are in [Files](Files.md).
   (`uses: Aggio-Labs/.github/.github/workflows/<name>.yml@main`) from a
   workflow of its own, written by the template of the Actions tab, never a copy
   of its steps.
+- **One job in a private repository**: GitHub bills each job there by the whole
+  minute, and most checks last ten seconds. A private repository calls
+  `checks.yml`, which runs them all in one job on the small runner, for a pull
+  request and for `main` only, in place of one workflow per check. PowerShell
+  and TypeScript keep their own. A public repository, whose jobs are free, may
+  keep one workflow per check.
 - **Secrets in their place**: a secret is a secret of the repository, read by
   `${{ secrets.NAME }}`, never in the file nor in a log; a setting that is not
   secret (an id, a URL) is a variable (`${{ vars.NAME }}`). A value of an event
@@ -45,6 +51,19 @@ rules every text file follows are in [Files](Files.md).
   jobs:
     actions:
       uses: Aggio-Labs/.github/.github/workflows/actions.yml@main
+  ```
+
+- In a private repository, `.github/workflows/checks.yml` calls the shared
+  workflow of every check instead, with the languages it uses among `gdscript`
+  (its shaders too), `shell`, `python`, `css` and `html` (the template *Checks
+  in one job (Aggio Labs)* of the Actions tab writes it):
+
+  ```yaml
+  jobs:
+    checks:
+      uses: Aggio-Labs/.github/.github/workflows/checks.yml@main
+      with:
+        languages: gdscript shell
   ```
 
 - Its `AGENTS.md` names this convention, so every AI model follows it.

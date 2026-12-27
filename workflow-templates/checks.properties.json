@@ -1,0 +1,11 @@
+{
+  "name": "Checks in one job (Aggio Labs)",
+  "description": "Runs every check of a private repository in one job: files, Markdown, workflows and its languages.",
+  "iconName": "octicon checklist",
+  "categories": [
+    "Text"
+  ],
+  "filePatterns": [
+    "\\.editorconfig$"
+  ]
+}

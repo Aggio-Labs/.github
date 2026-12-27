@@ -32,7 +32,7 @@ copies.
 | `Conventions/README.md` | The rules of this repository only, each with its reason; a larger topic in a file of its own beside it (`Conventions/<Topic>.md`); the rules of a language are not repeated, it points here |
 | `.editorconfig`, `.gitattributes` | The copies of [Files](Files.md), then its own lines |
 | `.markdownlint.jsonc` | The copy of [Markdown](Markdown.md) |
-| `.github/workflows/` | The calls of the shared checks, from the templates of the Actions tab: `markdown.yml` and `files.yml`, then one per language it uses (`python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `gdscript.yml`, `shell.yml`), and `actions.yml` for its workflows |
+| `.github/workflows/` | The calls of the shared checks, from the templates of the Actions tab: `markdown.yml` and `files.yml`, then one per language it uses (`python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `gdscript.yml`, `shell.yml`), and `actions.yml` for its workflows; a private repository has `checks.yml` in their place (see [GitHub Actions](GitHubActions.md)) |
 | `.github/linters/` | The copies of the settings of its languages: `stylecop.json` ([C#](CSharp.md)), `ruff.toml` ([Python](Python.md)), `.htmlvalidate.json` ([HTML](Html.md)), `.stylelintrc.json` ([CSS](Css.md)), `PSScriptAnalyzerSettings.psd1` ([PowerShell](PowerShell.md)), `eslint.config.js` and `.prettierrc.json` ([TypeScript](TypeScript.md), [Svelte](Svelte.md)), `.clang-format` ([Godot Shaders](GodotShader.md)) |
 | `.gdlintrc` | The copy of [GDScript](GDScript.md), for a repository that uses Godot |
 | `.gitignore` | What a tool makes (builds, caches, settings of a computer) |
