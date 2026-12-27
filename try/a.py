@@ -1,0 +1,3 @@
+"""A sample."""
+
+print("ok")
