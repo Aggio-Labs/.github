@@ -1,0 +1,186 @@
+# Checks: the checks of a repository of Aggio Labs in one job: its text files, its Markdown, its
+# workflows, and the languages it names (gdscript with its shaders, shell, python, css, html). Each
+# check is the one of the workflow of its name (files.yml, markdownlint.yml, gdscript.yml...), with
+# the same settings: a change made in one is made in the other.
+#
+# GitHub bills each job of a private repository by the whole minute, and most checks last ten
+# seconds: one job on the small runner costs far less than one job per check. PowerShell and
+# TypeScript keep a workflow of their own (powershell.yml, typescript.yml).
+#
+# Shared by every repository: a repository calls it from a workflow of its own,
+#
+#   jobs:
+#     checks:
+#       uses: Aggio-Labs/.github/.github/workflows/checks.yml@main
+#       with:
+#         languages: gdscript shell
+#
+# (workflow-templates/checks.yml proposes it in the Actions tab). The copies of the settings a
+# repository keeps must be the same as those of Aggio-Labs/.github: the job fails when one differs.
+name: Checks
+
+on:
+  workflow_call:
+    inputs:
+      languages:
+        description: "The languages to check, separated by spaces: gdscript, shell, python, css, html."
+        type: string
+        default: ''
+      exclude:
+        description: A regular expression of the scripts and shaders left out (third-party or generated code).
+        type: string
+        default: '^addons/'
+      files-exclude:
+        description: A regular expression of the paths editorconfig-checker leaves out.
+        type: string
+        default: ''
+      settings-ref:
+        description: The branch or tag of Aggio-Labs/.github whose settings are used.
+        type: string
+        default: main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-slim
+    env:
+      EXCLUDE: ${{ inputs.exclude || '^addons/' }}
+      LANGUAGES: ${{ inputs.languages }}
+      REF: ${{ inputs.settings-ref || 'main' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      # By git, and not from raw.githubusercontent.com, which often answers 503 to the runners.
+      # A failure of the network is tried again before the job fails.
+      - id: settings
+        name: Download the settings of Aggio Labs
+        run: |
+          for try in 1 2 3 4 5; do
+            git clone --quiet --depth 1 --branch "$REF" https://github.com/Aggio-Labs/.github \
+              "$RUNNER_TEMP/aggio" && exit 0
+            echo "Try $try failed."
+            sleep $((try * 5))
+          done
+          echo "::error::The settings of Aggio-Labs/.github ($REF) could not be downloaded: run the job again."
+          exit 1
+
+      # Every step below runs even when one before it failed, so that one run shows every fault.
+      - name: Compare the settings with those of Aggio Labs
+        if: github.repository != 'Aggio-Labs/.github'
+        run: |
+          asked() { [[ " $LANGUAGES " == *" $1 "* ]]; }
+          for language in $LANGUAGES; do
+            case $language in gdscript | shell | python | css | html) ;; *)
+              echo "::error::Unknown language: $language (see checks.yml of Aggio-Labs/.github)."
+              exit 1 ;;
+            esac
+          done
+          files=()
+          if [ -f .markdownlint.jsonc ]; then files+=(.markdownlint.jsonc); fi
+          if asked gdscript; then
+            files+=(.gdlintrc)
+            if [ -n "$(git ls-files '*.gdshader' '*.gdshaderinc')" ]; then files+=(.github/linters/.clang-format); fi
+          fi
+          if asked python; then files+=(.github/linters/ruff.toml); fi
+          if asked css; then files+=(.github/linters/.stylelintrc.json); fi
+          if asked html; then files+=(.github/linters/.htmlvalidate.json); fi
+          status=0
+          for f in "${files[@]}"; do
+            if ! cmp -s "$f" "$RUNNER_TEMP/aggio/$f"; then
+              echo "::error file=$f::Missing, or not the copy of Aggio-Labs/.github ($REF): copy it again."
+              status=1
+            fi
+          done
+          shared() { sed '/^# --- This repository ---$/q' "$1"; }
+          for f in .editorconfig .gitattributes; do
+            if [ ! -f "$f" ]; then
+              echo "::error::$f is missing: copy the one of Aggio-Labs/.github ($REF)."
+              status=1
+            elif ! cmp -s <(shared "$f") <(shared "$RUNNER_TEMP/aggio/$f"); then
+              echo "::error file=$f::Its shared part differs from Aggio-Labs/.github ($REF): copy it again."
+              diff <(shared "$RUNNER_TEMP/aggio/$f") <(shared "$f") || true
+              status=1
+            fi
+          done
+          exit $status
+
+      # The binaries of the latest releases, downloaded with the token of the run (see files.yml).
+      - name: Check the files against .editorconfig
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILES_EXCLUDE: ${{ inputs.files-exclude }}
+        run: |
+          gh release download --repo editorconfig-checker/editorconfig-checker \
+            --pattern 'editorconfig-checker-linux-amd64.tar.gz' --dir "$RUNNER_TEMP/ec"
+          tar -xzf "$RUNNER_TEMP/ec/editorconfig-checker-linux-amd64.tar.gz" -C "$RUNNER_TEMP/ec"
+          args=(-disable-indent-size -disable-max-line-length)
+          if [ -n "$FILES_EXCLUDE" ]; then args+=(-exclude "$FILES_EXCLUDE"); fi
+          "$RUNNER_TEMP/ec/editorconfig-checker" "${args[@]}"
+
+      - name: Check the Markdown files
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' }}
+        run: npx --yes markdownlint-cli2@latest --config "$RUNNER_TEMP/aggio/.markdownlint.jsonc" "**/*.md"
+
+      # actionlint reads the scripts of the workflows with shellcheck when it finds it.
+      - name: Check the workflows with actionlint
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          command -v shellcheck || pipx install shellcheck-py
+          gh release download --repo rhysd/actionlint --pattern 'actionlint_*_linux_amd64.tar.gz' \
+            --dir "$RUNNER_TEMP/actionlint"
+          tar -xzf "$RUNNER_TEMP"/actionlint/actionlint_*_linux_amd64.tar.gz -C "$RUNNER_TEMP/actionlint"
+          "$RUNNER_TEMP/actionlint/actionlint" -color
+
+      - name: Check the scripts of Godot with gdlint and gdformat
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' && contains(inputs.languages, 'gdscript') }}
+        run: |
+          mapfile -t scripts < <(git ls-files '*.gd' | grep -vE "$EXCLUDE")
+          if [ ${#scripts[@]} -eq 0 ]; then echo "No script to check."; exit 0; fi
+          status=0
+          pipx run --spec 'gdtoolkit==4.*' gdlint "${scripts[@]}" || status=1
+          pipx run --spec 'gdtoolkit==4.*' gdformat --check --line-length=100 "${scripts[@]}" || status=1
+          exit $status
+
+      - name: Check the shaders with clang-format
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' && contains(inputs.languages, 'gdscript') }}
+        run: |
+          mapfile -t shaders < <(git ls-files '*.gdshader' '*.gdshaderinc' | grep -vE "$EXCLUDE")
+          if [ ${#shaders[@]} -eq 0 ]; then echo "No shader to check."; exit 0; fi
+          pipx run clang-format --style=file:.github/linters/.clang-format --dry-run --Werror "${shaders[@]}"
+
+      - name: Check the shell scripts with ShellCheck and shfmt
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' && contains(inputs.languages, 'shell') }}
+        run: |
+          mapfile -t scripts < <(git ls-files '*.sh' | grep -vE "$EXCLUDE")
+          if [ ${#scripts[@]} -eq 0 ]; then echo "No script to check."; exit 0; fi
+          status=0
+          pipx run --spec shellcheck-py shellcheck "${scripts[@]}" || status=1
+          pipx run --spec shfmt-py shfmt -i 4 -ci -d "${scripts[@]}" || status=1
+          exit $status
+
+      - name: Check the Python scripts with Ruff
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' && contains(inputs.languages, 'python') }}
+        run: |
+          status=0
+          pipx run ruff check --config .github/linters/ruff.toml --output-format github . || status=1
+          pipx run ruff format --check --config .github/linters/ruff.toml . || status=1
+          exit $status
+
+      # Installed apart, so that the "extends" of the settings finds stylelint-config-standard.
+      - name: Check the style sheets with Stylelint
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' && contains(inputs.languages, 'css') }}
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/stylelint" stylelint@latest \
+            stylelint-config-standard@latest
+          "$RUNNER_TEMP/stylelint/node_modules/.bin/stylelint" --config .github/linters/.stylelintrc.json \
+            --config-basedir "$RUNNER_TEMP/stylelint/node_modules" '**/*.css'
+
+      - name: Check the pages with html-validate
+        if: ${{ !cancelled() && steps.settings.outcome == 'success' && contains(inputs.languages, 'html') }}
+        run: npx --yes html-validate@latest --config .github/linters/.htmlvalidate.json --ext htm,html .
