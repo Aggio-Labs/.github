@@ -1,0 +1,21 @@
+# Checks: checks this repository in one job, with the settings of Aggio Labs (the shared workflow
+# of Aggio-Labs/.github, see its conventions): its text files, its Markdown, its workflows and the
+# languages named below. Copy the settings of Aggio-Labs/.github to the same paths here too, for
+# the editors and the check run by hand. For a private repository: it costs one job, not one per check.
+name: Checks
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: Aggio-Labs/.github/.github/workflows/checks.yml@main
+    with:
+      # Those it uses, among: gdscript shell python css html.
+      languages: ''

@@ -45,7 +45,7 @@ here, then copied to each repository.
 | `assets/web` | What the web apps copy: the menu that goes from one to another |
 | `conventions` | The conventions, one file per subject |
 | `.github/linters` | The settings of the linters, copied into each repository |
-| `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `gdscript.yml`, `shell.yml`, `actions.yml` |
+| `.github/workflows` | The workflows the repositories call, one per convention: `files.yml`, `markdownlint.yml`, `python.yml`, `html.yml`, `css.yml`, `powershell.yml`, `typescript.yml`, `gdscript.yml`, `shell.yml`, `actions.yml`, and `checks.yml`, which runs them in one job |
 | `workflow-templates` | The templates of those workflows |
 | `rulesets` | The rulesets each repository imports |
 | `.editorconfig`, `.gitattributes`, `.markdownlint.jsonc` | The settings every repository copies |
