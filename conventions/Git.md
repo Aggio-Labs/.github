@@ -11,6 +11,12 @@ GitHub that enforce it (`rulesets`).
   built from. Nothing reaches it but by a pull request, merged by the owner of
   the repository once the work is tried and when the owner asks for it; never
   a push, a force push or a deletion.
+- **In English**: the name of a branch, the message of a commit, the title and
+  the description of a pull request, the notes of a release, whatever the
+  language its author speaks or the product shows. GitHub copies the title of a
+  pull request into the commit that merges it, so a title in another language
+  stays in the history of `main` for good. A text quoted from the product keeps
+  its own language. The code follows [Files](Files.md).
 - **Branches**: work of more than one small step goes on a branch made from
   `main` before its first change, named `<kind>/<what-it-does>`, in lower case
   with hyphens, that a person understands at a glance
@@ -71,6 +77,6 @@ GitHub that enforce it (`rulesets`).
 *Why: `main` is what every clone runs and every release is built from, so it
 must always work, and merging or tagging, which change what users get, stay the
 owner's call; a branch named for what it does is found again in a list, where a
-made-up name says nothing; small commits by path keep each change easy to review
-and undo; a rule of GitHub applies it to every person and every AI model alike,
+made-up name says nothing; one language lets anyone read the whole history,
+whoever wrote it; small commits by path keep each change easy to review and undo; a rule of GitHub applies it to every person and every AI model alike,
 without being repeated in each project (Samuel, 2026-12-13).*
