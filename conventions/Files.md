@@ -12,8 +12,11 @@ Python, AutoLISP...) says the rest.
   the names of files and folders, the comments, the headers, and the
   conventions and `AGENTS.md` of a repository, whatever the language of the
   product:
-    - the texts a user reads are in the languages of the product, and its
-      README and its docs in the one its owner picks;
+    - the texts a user reads are in the languages of the product, and its docs
+      in the one its owner picks;
+    - its main `README.md` is in English. A translation goes beside it, named
+      after its language (`README.fr.md`): each links to the other under the
+      title, and both change in the same pull request;
     - a name others already rely on (a saved file, an address, a table or a
       secret of a server) keeps its own, with a comment that says so;
     - a project begun in another language is renamed in a pull request of its
