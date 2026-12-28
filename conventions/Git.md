@@ -78,5 +78,6 @@ GitHub that enforce it (`rulesets`).
 must always work, and merging or tagging, which change what users get, stay the
 owner's call; a branch named for what it does is found again in a list, where a
 made-up name says nothing; one language lets anyone read the whole history,
-whoever wrote it; small commits by path keep each change easy to review and undo; a rule of GitHub applies it to every person and every AI model alike,
+whoever wrote it; small commits by path keep each change easy to review and
+undo; a rule of GitHub applies it to every person and every AI model alike,
 without being repeated in each project (Samuel, 2026-12-13).*
