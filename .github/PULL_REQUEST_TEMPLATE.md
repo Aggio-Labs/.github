@@ -14,6 +14,8 @@
 
 - [ ] The branch is named `<kind>/<what-it-does>`, made from `main` and up to
   date with it
+- [ ] The names, the comments, the commits, the title and this description are
+  in English
 - [ ] One commit per step, staged by path, no force push
 - [ ] The checks of the repository pass (its `AGENTS.md`)
 - [ ] Every new file has its header, every new function or member its comment

@@ -21,9 +21,7 @@ text file follows are in [Files](Files.md).
   functions, variables and signals, `CONSTANT_CASE` for constants, the members
   of an enum and a `static var` set once when the script is loaded; a leading
   `_` for what only its script uses, a trailing `_` to keep clear of a name of
-  the engine (`range_`). Names are in one language in the whole repository:
-  English for a new project; a project begun in another language keeps it until
-  all of it is renamed, in a pull request of its own.
+  the engine (`range_`). Names are in English (see [Files](Files.md)).
 - **Typed**: every parameter, every return (`-> void` too) and every variable
   whose type is not plain has its type; `:=` when the type is written on the
   same line (`var speed := 2.0`); a typed array (`Array[Node3D]`) when all its

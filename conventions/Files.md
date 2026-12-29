@@ -1,13 +1,26 @@
 # Files
 
-The convention every text file of Aggio Labs follows, whatever its language:
-its encoding, its line ends, its indentation and its width. It lives here, in
-`Aggio-Labs/.github`, with the settings that apply it (`.editorconfig` and
-`.gitattributes`). The convention of each language (C#, Python, AutoLISP...)
-says the rest.
+The convention every text file of Aggio Labs follows, whatever its format: the
+language it is written in, its encoding, its line ends, its indentation and its
+width. It lives here, in `Aggio-Labs/.github`, with the settings that apply it
+(`.editorconfig` and `.gitattributes`). The convention of each language (C#,
+Python, AutoLISP...) says the rest.
 
 ## The Rule
 
+- **In English**: the names in the code (functions, variables, classes, keys),
+  the names of files and folders, the comments, the headers, and the
+  conventions and `AGENTS.md` of a repository, whatever the language of the
+  product:
+    - the texts a user reads are in the languages of the product, and its docs
+      in the one its owner picks;
+    - its main `README.md` is in English. A translation goes beside it, named
+      after its language (`README.fr.md`): each links to the other under the
+      title, and both change in the same pull request;
+    - a name others already rely on (a saved file, an address, a table or a
+      secret of a server) keeps its own, with a comment that says so;
+    - a project begun in another language is renamed in a pull request of its
+      own, and a new name in it is in English from now on.
 - **Encoding**: UTF-8 without BOM. A file whose format asks for another
   encoding (a file AutoCAD reads or writes, a CSV opened in Excel) keeps it, and
   its repository says so in its own settings.
@@ -66,8 +79,9 @@ says the rest.
 
 - Its `AGENTS.md` names this convention, so every AI model follows it.
 
-*Why: the same bytes on every computer, whatever the editor and the git
-settings of each collaborator, so a change shows as the lines it touches and
+*Why: one language for the code lets anyone, person or AI model, read and search
+every repository; the same bytes on every computer, whatever the editor and the
+git settings of each collaborator, so a change shows as the lines it touches and
 never as a whole file rewritten; UTF-8 is what every tool reads, and AutoCAD
 2021 and later reads it for AutoLISP; settings an editor applies by itself
 cost nobody an effort.*

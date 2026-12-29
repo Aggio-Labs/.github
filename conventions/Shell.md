@@ -28,8 +28,8 @@ are in [Files](Files.md).
   the script.
 - **Names**: `snake_case` for functions and variables, `UPPER_CASE` for the
   variables of the environment (`GODOT`), a file in lower case with hyphens; an
-  option in full (`--remove`). A project begun in another language keeps its
-  names (see [GDScript](GDScript.md)).
+  option in full (`--remove`). Names are in English (see
+  [Files](Files.md)).
 - **Commented for a reader who does not know the code**:
     - the file starts, right after `#!`, with its header (see
       [Files](Files.md)): its name and what it does, its command line and
